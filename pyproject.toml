@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navskel"
+version = "0.1.0"
+description = "Личный Linux SSH/SFTP-менеджер (GTK4 + VTE + OpenSSH + Paramiko)"
+authors = [{name = "Alexander Stadnikov"}]
+license = {file = "LICENSE"}
+requires-python = ">=3.13"
+# Runtime dependencies are supplied by the distribution rather than pip.
+
+[project.urls]
+Homepage = "https://github.com/kk-2227/navskel"
+
+[project.scripts]
+navskel = "navskel.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["navskel", "navskel.*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+    "benchmark: opt-in transfer latency benchmarks (NAVSKEL_BENCHMARK=1)",
+]

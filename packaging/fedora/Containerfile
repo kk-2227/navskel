@@ -1,0 +1,23 @@
+FROM registry.fedoraproject.org/fedora:45@sha256:c43c5abe084915c80171952dfd28c7e1d24a3e5346c33b41e0585edb62c24256
+
+LABEL org.opencontainers.image.title="Navskel Fedora 45 build environment" \
+      org.opencontainers.image.source="https://github.com/kk-2227/navskel"
+
+COPY navskel.spec /tmp/navskel.spec
+
+RUN dnf -y install --setopt=install_weak_deps=False \
+        ca-certificates \
+        desktop-file-utils \
+        gettext \
+        glibc-langpack-en \
+        pyproject-rpm-macros \
+        python3-devel \
+        python3-packaging \
+        python3-pip \
+        python3-setuptools \
+        python3-wheel \
+        rpm-build \
+        rpmlint \
+    && dnf -y builddep --setopt=install_weak_deps=False /tmp/navskel.spec \
+    && dnf clean all \
+    && rm -rf /tmp/navskel.spec /tmp/* /var/cache/dnf

@@ -1,0 +1,10 @@
+APP_NAME = "Navskel"
+APPLICATION_ID = "io.github.kk_2227.Navskel"
+APP_DIR_NAME = "navskel"
+DB_FILE_NAME = "navskel.db"
+LOG_FILE_NAME = "navskel.log"
+DOMAIN = "navskel"
+
+LANG_ENV = "NAVSKEL_LANG"
+LOG_LEVEL_ENV = "NAVSKEL_LOG_LEVEL"
+BENCHMARK_ENV = "NAVSKEL_BENCHMARK"

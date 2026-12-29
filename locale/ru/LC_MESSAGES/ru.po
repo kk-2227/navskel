@@ -1,0 +1,2174 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Install python3-packaging with apt to start Navskel."
+msgstr "Для запуска Navskel установите пакет python3-packaging через apt."
+
+#, python-brace-format
+msgid "{name} (copy)"
+msgstr "{name} (копия)"
+
+#, python-brace-format
+msgid "{name} (copy {number})"
+msgstr "{name} (копия {number})"
+
+msgid "Could not determine the installed Paramiko version. Check the python3-paramiko package."
+msgstr "Не удалось определить установленную версию Paramiko. Проверьте пакет python3-paramiko."
+
+msgid "The installed Paramiko version is too old. Update python3-paramiko to version {minimum} or later."
+msgstr "Установленная версия Paramiko слишком старая. Обновите python3-paramiko до версии {minimum} или новее."
+
+msgid "+ New connection"
+msgstr "+ Подключение"
+
+msgid "New connection"
+msgstr "Новое подключение"
+
+msgid "Quick connect"
+msgstr "Быстрое подключение"
+
+msgid "+ New folder"
+msgstr "+ Папка"
+
+msgid "New folder"
+msgstr "Новая папка"
+
+msgid "New root folder"
+msgstr "Новая папка в корне"
+
+msgid "Import/export"
+msgstr "Импорт / экспорт"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Application settings"
+msgstr "Настройки приложения"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "System"
+msgstr "Системная"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "English"
+msgstr "English"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "Language changes take effect after restarting the application."
+msgstr "Изменение языка вступит в силу после перезапуска приложения."
+
+msgid "Settings saved"
+msgstr "Настройки сохранены"
+
+msgid "Could not save settings"
+msgstr "Не удалось сохранить настройки"
+
+msgid "Could not initialize the application log. Check the state directory."
+msgstr "Не удалось открыть журнал приложения. Проверьте каталог состояния."
+
+msgid "Show/hide the SFTP and transfer queue panels (hiding a panel does not cancel transfers)"
+msgstr "Показать/скрыть панели SFTP и очереди (панель скрывается, передачи не отменяются)"
+
+msgid "Search servers…"
+msgstr "Поиск серверов…"
+
+msgid "SERVERS"
+msgstr "СЕРВЕРЫ"
+
+msgid "Interface scale"
+msgstr "Масштаб интерфейса"
+
+msgid "Search by name, host, or username"
+msgstr "Поиск по имени, адресу, пользователю"
+
+msgid "Loading catalog…"
+msgstr "Загрузка каталога…"
+
+msgid "Catalog is empty.\nAdd a server with the \"+ New connection\" button."
+msgstr "Каталог пуст.\nДобавьте сервер кнопкой «+ Подключение»."
+
+msgid "Could not load the catalog.\nSee the status bar for details."
+msgstr "Не удалось загрузить каталог.\nПодробности — в строке состояния."
+
+msgid "No open sessions."
+msgstr "Нет открытых сессий."
+
+msgid "SERVER FILES"
+msgstr "ФАЙЛЫ СЕРВЕРА"
+
+msgid "Collapse the SFTP panel (an active transfer leaves a status strip)"
+msgstr "Свернуть панель SFTP (при активной передаче остаётся полоса операции)"
+
+msgid "Close the entire SFTP panel, including the transfer queue"
+msgstr "Закрыть панель SFTP целиком, включая очередь передач"
+
+msgid "Path"
+msgstr "Путь"
+
+msgid "Parent directory"
+msgstr "Родительский каталог"
+
+msgid "Refresh listing"
+msgstr "Обновить листинг"
+
+msgid "TRANSFERS"
+msgstr "ПЕРЕДАЧИ"
+
+msgid "No transfers"
+msgstr "Нет передач"
+
+msgid "%(count)d more"
+msgstr "Ещё %(count)d"
+
+msgid "Transfer"
+msgstr "Передача"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Queued"
+msgstr "В очереди"
+
+msgid "Transfer: %(count)d"
+msgid_plural "Transfers: %(count)d"
+msgstr[0] "Передача: %(count)d"
+msgstr[1] "Передачи: %(count)d"
+msgstr[2] "Передачи: %(count)d"
+
+msgid "%(count)d in progress"
+msgid_plural "%(count)d transfers in progress"
+msgstr[0] "%(count)d выполняется"
+msgstr[1] "%(count)d выполняются"
+msgstr[2] "Выполняется передач: %(count)d"
+
+msgid "↑ Upload…"
+msgstr "↑ Загрузить…"
+
+msgid "↓ Download"
+msgstr "↓ Скачать"
+
+msgid "+ Directory"
+msgstr "+ Каталог"
+
+msgid "%(count)d object"
+msgid_plural "%(count)d objects"
+msgstr[0] "%(count)d объект"
+msgstr[1] "%(count)d объекта"
+msgstr[2] "%(count)d объектов"
+
+msgid "Selected: %(count)d"
+msgstr "Выбрано: %(count)d"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Error: %(message)s"
+msgstr "Ошибка: %(message)s"
+
+msgid "SFTP: connected"
+msgstr "SFTP: подключено"
+
+msgid "SFTP: connecting…"
+msgstr "SFTP: подключение…"
+
+msgid "SFTP: disconnected"
+msgstr "SFTP: не подключено"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Edit"
+msgstr "Редактировать"
+
+msgid "Duplicate"
+msgstr "Дублировать"
+
+msgid "Move to…"
+msgstr "Переместить в…"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Root"
+msgstr "Корень"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Connect"
+msgstr "Подключиться"
+
+msgid "Name (required to save)"
+msgstr "Имя (обязательно для сохранения)"
+
+msgid "Move"
+msgstr "Переместить"
+
+msgid "%(folders)s, %(servers)s"
+msgstr "%(folders)s, %(servers)s"
+
+msgid "%(count)s folder"
+msgid_plural "%(count)s folders"
+msgstr[0] "%(count)s папка"
+msgstr[1] "%(count)s папки"
+msgstr[2] "%(count)s папок"
+
+msgid "%(count)s server"
+msgid_plural "%(count)s servers"
+msgstr[0] "%(count)s сервер"
+msgstr[1] "%(count)s сервера"
+msgstr[2] "%(count)s серверов"
+
+msgid "Invalid value"
+msgstr "Недопустимое значение"
+
+msgid "%(field)s: expected a non-empty string"
+msgstr "%(field)s: ожидается непустая строка"
+
+msgid "%(field)s: value must not start with '-' (option injection)"
+msgstr "%(field)s: значение не должно начинаться с '-' (подстановка опций)"
+
+msgid "%(field)s: whitespace is not allowed"
+msgstr "%(field)s: пробельные символы недопустимы"
+
+msgid "%(field)s: expected an integer"
+msgstr "%(field)s: ожидается целое число"
+
+msgid "%(field)s: %(value)s is outside the range %(minimum)s–%(maximum)s"
+msgstr "%(field)s: %(value)s вне диапазона %(minimum)s–%(maximum)s"
+
+msgid "%(field)s: length %(length)s exceeds %(limit)s character"
+msgid_plural "%(field)s: length %(length)s exceeds %(limit)s characters"
+msgstr[0] "%(field)s: длина %(length)s превышает %(limit)s символ"
+msgstr[1] "%(field)s: длина %(length)s превышает %(limit)s символа"
+msgstr[2] "%(field)s: длина %(length)s превышает %(limit)s символов"
+
+msgid "%(field)s: control characters (line breaks and tabs) are not allowed; the label must be single-line"
+msgstr "%(field)s: управляющие символы (переводы строк, табуляция) недопустимы — метка однострочная"
+
+msgid "A server with this name already exists"
+msgstr "Сервер с таким именем уже существует"
+
+msgid "A folder with this name already exists in this folder"
+msgstr "Папка с таким именем уже существует в этой папке"
+
+msgid "Rename folder"
+msgstr "Переименовать папку"
+
+msgid "Use jump hosts"
+msgstr "Использовать промежуточные серверы"
+
+msgid "Select a jump host…"
+msgstr "Выберите промежуточный сервер…"
+
+msgid "Add a jump host or turn off jump hosts."
+msgstr "Добавьте промежуточный сервер или выключите их использование."
+
+msgid "Remove the saved ProxyJump route and connect directly?"
+msgstr "Удалить сохранённый маршрут ProxyJump и подключаться напрямую?"
+
+msgid "Order: from client to target."
+msgstr "Порядок: от клиента к целевому серверу."
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Key file"
+msgstr "Файл ключа"
+
+msgid "SSH agent"
+msgstr "SSH-агент"
+
+msgid "Internal form validation error"
+msgstr "Внутренняя ошибка проверки формы"
+
+msgid "auth_method: invalid value"
+msgstr "режим авторизации: недопустимое значение"
+
+msgid "Server"
+msgstr "Сервер"
+
+msgid "New server"
+msgstr "Новый сервер"
+
+msgid "Name *"
+msgstr "Имя *"
+
+msgid "Host *"
+msgstr "Адрес *"
+
+msgid "Port"
+msgstr "Порт"
+
+msgid "Username *"
+msgstr "Пользователь *"
+
+msgid "Authorization"
+msgstr "Авторизация"
+
+msgid "Select…"
+msgstr "Выбрать…"
+
+msgid "Select private key file"
+msgstr "Выбрать файл приватного ключа"
+
+msgid "Key"
+msgstr "Ключ"
+
+msgid "This is a .pub file (public key). A private key is needed — usually a file without the .pub extension. Saving is allowed."
+msgstr "Это файл .pub (публичный ключ). Нужен приватный ключ — обычно файл без расширения .pub. Сохранение не запрещено."
+
+msgid "— Root —"
+msgstr "— корень —"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Environment label, for example PRODUCTION (optional, up to 32 characters, no line breaks)"
+msgstr "Метка окружения, например PRODUCTION (необязательно, до 32 символов, без переводов строк)"
+
+msgid "Environment label"
+msgstr "Метка окружения"
+
+msgid "Label color, for example #ff0000"
+msgstr "Цвет метки, например #ff0000"
+
+msgid "Color"
+msgstr "Цвет"
+
+msgid "Initial SFTP path"
+msgstr "Стартовый путь SFTP"
+
+msgid "Note"
+msgstr "Заметка"
+
+msgid "Select key file"
+msgstr "Выбор файла ключа"
+
+msgid "File chooser is unavailable. Enter the key path manually."
+msgstr "Диалог выбора недоступен. Введите путь к ключу вручную."
+
+msgid "SSH agent unavailable: check SSH_AUTH_SOCK and the running agent"
+msgstr "SSH-агент недоступен: проверьте SSH_AUTH_SOCK и запущенный агент"
+
+msgid "Key file unavailable: check the path and read permissions"
+msgstr "Файл ключа недоступен: проверьте путь и права чтения"
+
+msgid "Starting SSH…"
+msgstr "Запуск SSH…"
+
+msgid "SSH process started"
+msgstr "SSH-процесс запущен"
+
+msgid "Stopping SSH…"
+msgstr "Завершение SSH…"
+
+msgid "Closing SFTP…"
+msgstr "Закрытие SFTP…"
+
+msgid "SFTP did not stop within 5 seconds"
+msgstr "SFTP не остановился за 5 секунд"
+
+msgid "SSH process exited"
+msgstr "SSH-процесс завершён"
+
+msgid "Could not start SSH"
+msgstr "Не удалось запустить SSH"
+
+msgid "Could not open server"
+msgstr "Не удалось открыть сервер"
+
+msgid "\r\n—— New SSH attempt ——\r\n"
+msgstr "\r\n—— Новая попытка SSH ——\r\n"
+
+msgid "key"
+msgstr "ключ"
+
+msgid "password"
+msgstr "пароль"
+
+msgid "agent"
+msgstr "агент"
+
+msgid "%(endpoint)s · %(auth)s"
+msgstr "%(endpoint)s · %(auth)s"
+
+msgid "SSH process exited (code %(code)s)"
+msgstr "SSH-процесс завершён (код %(code)s)"
+
+msgid "Close the tab and terminate the SSH process?"
+msgstr "Закрыть вкладку и завершить SSH-процесс?"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Terminate all SSH processes and close the window?"
+msgstr "Завершить все SSH-процессы и закрыть окно?"
+
+msgid "Reconnect"
+msgstr "Переподключить"
+
+msgid "Server not found"
+msgstr "Сервер не найден"
+
+msgid "Paste text with line breaks?\nLines: %(count)s"
+msgid_plural "Paste text with line breaks?\nLines: %(count)s"
+msgstr[0] "Вставить текст с переводами строк?\n%(count)s строка"
+msgstr[1] "Вставить текст с переводами строк?\n%(count)s строки"
+msgstr[2] "Вставить текст с переводами строк?\n%(count)s строк"
+
+msgid "Paste"
+msgstr "Вставить"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Could not load catalog"
+msgstr "Ошибка загрузки каталога"
+
+msgid "Could not display catalog"
+msgstr "Ошибка отображения каталога"
+
+msgid "Could not save"
+msgstr "Ошибка сохранения"
+
+msgid "Server saved"
+msgstr "Сервер сохранён"
+
+msgid "Changes were not saved. Data is unchanged."
+msgstr "Сохранение не выполнено. Данные не изменены."
+
+msgid "Operation failed"
+msgstr "Операция не выполнена"
+
+msgid "Folder created"
+msgstr "Папка создана"
+
+msgid "Folder renamed"
+msgstr "Папка переименована"
+
+msgid "Deleted: %(items)s"
+msgstr "Удалено: %(items)s"
+
+msgid "Server “%(name)s” deleted"
+msgstr "Сервер «%(name)s» удалён"
+
+msgid "Will be deleted: %(items)s. This action cannot be undone."
+msgstr "Будет удалено: %(items)s. Действие нельзя отменить."
+
+msgid "Delete server “%(name)s”? This action cannot be undone."
+msgstr "Удалить сервер «%(name)s»? Действие нельзя отменить."
+
+msgid "Moved"
+msgstr "Перемещено"
+
+msgid "Server duplicated"
+msgstr "Сервер дублирован"
+
+msgid "Select a catalog item"
+msgstr "Выберите элемент каталога"
+
+msgid "Favorites"
+msgstr "Избранное"
+
+msgid "Favorite servers"
+msgstr "Избранные серверы"
+
+msgid "Favorite server"
+msgstr "Избранный сервер"
+
+msgid "Not a favorite server"
+msgstr "Неизбранный сервер"
+
+msgid "Add to favorites"
+msgstr "В избранное"
+
+msgid "Remove from favorites"
+msgstr "Из избранного"
+
+msgid "Added to favorites"
+msgstr "Добавлено в избранное"
+
+msgid "Removed from favorites"
+msgstr "Удалено из избранного"
+
+msgid "%(count)s server found"
+msgid_plural "%(count)s servers found"
+msgstr[0] "Найден %(count)s сервер"
+msgstr[1] "Найдено %(count)s сервера"
+msgstr[2] "Найдено %(count)s серверов"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgctxt "terminal"
+msgid "Dark"
+msgstr "Тёмный"
+
+msgid "Follow theme"
+msgstr "Следовать теме"
+
+msgid "Terminal font"
+msgstr "Шрифт терминала"
+
+msgid "Reset to default"
+msgstr "Сбросить по умолчанию"
+
+msgid "SFTP host key is not trusted"
+msgstr "Host key SFTP не является доверенным"
+
+msgid "SFTP host key has changed"
+msgstr "Host key SFTP изменился"
+
+msgid "SFTP host key is blocked by known_hosts"
+msgstr "Ключ хоста SFTP заблокирован записью known_hosts"
+
+msgid "A known_hosts marker entry blocks this host. Connection is blocked."
+msgstr "Маркерная запись known_hosts блокирует этот хост. Подключение заблокировано."
+
+msgid "known_hosts has an entry with an unsupported key type for this host. Connection is blocked."
+msgstr "В known_hosts для этого хоста есть запись с неподдерживаемым типом ключа. Подключение заблокировано."
+
+msgid "SFTP authentication failed"
+msgstr "Ошибка аутентификации SFTP"
+
+msgid "SFTP operation timed out"
+msgstr "Истекло время ожидания операции SFTP"
+
+msgid "SFTP network connection failed"
+msgstr "Ошибка сетевого подключения SFTP"
+
+msgid "SFTP protocol error"
+msgstr "Ошибка протокола SFTP"
+
+msgid "SFTP connection cancelled"
+msgstr "Подключение SFTP отменено"
+
+msgid "SFTP internal error"
+msgstr "Внутренняя ошибка SFTP"
+
+msgid "SFTP authentication method is not supported"
+msgstr "Способ аутентификации SFTP не поддерживается"
+
+msgid "Could not use the selected SFTP private key"
+msgstr "Не удалось использовать выбранный приватный ключ SFTP"
+
+msgid "Could not use keys from the SSH agent"
+msgstr "Не удалось использовать ключи SSH-агента"
+
+msgid "SFTP key passphrase"
+msgstr "Passphrase ключа SFTP"
+
+msgid "SFTP password"
+msgstr "Пароль SFTP"
+
+msgid "Enter the passphrase for the selected private key."
+msgstr "Введите passphrase выбранного приватного ключа."
+
+msgid "Enter the SFTP password."
+msgstr "Введите пароль SFTP."
+
+msgid "Authentication failed. Try again (attempt %(attempt)d of %(maximum)d)."
+msgstr "Ошибка аутентификации. Повторите ввод (попытка %(attempt)d из %(maximum)d)."
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "Retry"
+msgstr "Повторить"
+
+msgid "Could not save SFTP host key"
+msgstr "Не удалось сохранить host key SFTP"
+
+msgid "Untrusted SFTP host key"
+msgstr "Недоверенный host key SFTP"
+
+msgid "The saved host key does not match the key presented by the server. Connection is blocked."
+msgstr "Сохранённый host key не совпадает с ключом, предоставленным сервером. Соединение заблокировано."
+
+msgid "Trust this SFTP host key only after verifying its fingerprint."
+msgstr "Доверяйте этому host key SFTP только после проверки его отпечатка."
+
+msgid "A key of another type is already saved for this server. Verify the new key before trusting it."
+msgstr "Для этого сервера уже сохранён ключ другого типа. Проверьте новый ключ, прежде чем доверять ему."
+
+msgid "Key type"
+msgstr "Тип ключа"
+
+msgid "Fingerprint"
+msgstr "Отпечаток"
+
+msgid "Saved fingerprints"
+msgstr "Сохранённые отпечатки"
+
+msgid "and %(count)d more"
+msgid_plural "and %(count)d more"
+msgstr[0] "и ещё %(count)d"
+msgstr[1] "и ещё %(count)d"
+msgstr[2] "и ещё %(count)d"
+
+msgid "Trust once"
+msgstr "Принять один раз"
+
+msgid "Trust and save"
+msgstr "Принять и сохранить"
+
+msgid "SFTP path not found"
+msgstr "Путь SFTP не найден"
+
+msgid "SFTP permission denied"
+msgstr "Доступ по SFTP запрещён"
+
+msgid "SFTP path is not a directory"
+msgstr "Путь SFTP не является каталогом"
+
+msgid "Invalid SFTP path"
+msgstr "Недопустимый путь SFTP"
+
+msgid "Could not list the SFTP directory"
+msgstr "Не удалось получить листинг каталога SFTP"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Directory"
+msgstr "Каталог"
+
+msgid "Symlink"
+msgstr "Символическая ссылка"
+
+msgid "Other"
+msgstr "Прочее"
+
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} байт"
+msgstr[1] "{count} байта"
+msgstr[2] "{count} байтов"
+
+msgid "Hidden files"
+msgstr "Скрытые файлы"
+
+msgid "Show hidden files"
+msgstr "Показать скрытые файлы"
+
+msgid "Hide hidden files"
+msgstr "Скрыть скрытые файлы"
+
+msgid "The listing is incomplete because the entry limit was reached."
+msgstr "Листинг неполный: достигнут предел числа записей."
+
+msgid "No file listing"
+msgstr "Нет данных о файлах"
+
+msgid "Loading directory…"
+msgstr "Загрузка каталога…"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Permissions"
+msgstr "Права"
+
+msgid "Modified"
+msgstr "Изменён"
+
+msgid "Directory is empty"
+msgstr "Каталог пуст"
+
+msgid "No visible files"
+msgstr "Нет видимых файлов"
+
+msgid "Connecting to SFTP…"
+msgstr "Подключение к SFTP…"
+
+msgid "SFTP is not connected"
+msgstr "SFTP не подключён"
+
+msgid "File data is not loaded. Refresh to load the directory."
+msgstr "Данные о файлах не загружены. Обновите листинг для загрузки каталога."
+
+msgid "Invalid SFTP file name"
+msgstr "Недопустимое имя файла SFTP"
+
+msgid "An SFTP item with this name already exists"
+msgstr "Элемент с таким именем уже существует в SFTP"
+
+msgid "This SFTP item type is not supported"
+msgstr "Этот тип элемента SFTP не поддерживается"
+
+msgid "The SFTP directory is not empty"
+msgstr "Каталог SFTP не пуст"
+
+msgid "Some selected SFTP items could not be changed"
+msgstr "Не удалось изменить некоторые выбранные элементы SFTP"
+
+msgid "SFTP file operation failed"
+msgstr "Ошибка файловой операции SFTP"
+
+msgid "Another SFTP file operation is already running"
+msgstr "Другая файловая операция SFTP уже выполняется"
+
+msgid "Create directory"
+msgstr "Создать каталог"
+
+msgid "Create SFTP directory"
+msgstr "Создать каталог SFTP"
+
+msgid "Rename SFTP item"
+msgstr "Переименовать элемент SFTP"
+
+msgid "Delete SFTP items"
+msgstr "Удаление элементов SFTP"
+
+msgid "Creating directory…"
+msgstr "Создание каталога…"
+
+msgid "Renaming item…"
+msgstr "Переименование элемента…"
+
+msgid "Deleting selected items…"
+msgstr "Удаление выбранных элементов…"
+
+msgid "Enter one name without slashes or control characters; maximum 255 UTF-8 bytes."
+msgstr "Введите одно имя без слешей и управляющих символов; не более 255 байт UTF-8."
+
+msgid "Partial file operation: %(succeeded)s; %(failed)s."
+msgstr "Частичный результат: %(succeeded)s; %(failed)s."
+
+msgid "%(count)d item succeeded"
+msgid_plural "%(count)d items succeeded"
+msgstr[0] "Успешно: %(count)d элемент"
+msgstr[1] "Успешно: %(count)d элемента"
+msgstr[2] "Успешно: %(count)d элементов"
+
+msgid "%(count)d item failed"
+msgid_plural "%(count)d items failed"
+msgstr[0] "Ошибка: %(count)d элемент"
+msgstr[1] "Ошибка: %(count)d элемента"
+msgstr[2] "Ошибка: %(count)d элементов"
+
+msgid "Delete %(count)d selected item?"
+msgid_plural "Delete %(count)d selected items?"
+msgstr[0] "Удалить %(count)d выбранный элемент?"
+msgstr[1] "Удалить %(count)d выбранных элемента?"
+msgstr[2] "Удалить %(count)d выбранных элементов?"
+
+msgid "Delete %(count)d selected item and all directory contents recursively?"
+msgid_plural "Delete %(count)d selected items and all directory contents recursively?"
+msgstr[0] "Удалить %(count)d выбранный элемент и всё содержимое каталогов рекурсивно?"
+msgstr[1] "Удалить %(count)d выбранных элемента и всё содержимое каталогов рекурсивно?"
+msgstr[2] "Удалить %(count)d выбранных элементов и всё содержимое каталогов рекурсивно?"
+
+
+msgid "SFTP file transfer failed"
+msgstr "Ошибка передачи файла SFTP"
+
+msgid "SFTP file transfer size check failed"
+msgstr "Не совпал размер файла после передачи SFTP"
+
+msgid "Select files to upload"
+msgstr "Выберите файлы для загрузки"
+
+msgid "Select regular files or one folder to download."
+msgstr "Для скачивания выберите обычные файлы или одну папку."
+
+msgid "Selected: %(selected)d. Free transfer slots: %(free)d."
+msgstr "Выбрано: %(selected)d. Свободных мест в очереди: %(free)d."
+
+msgid "Conflicting names in the selection: %(first)s and %(second)s."
+msgstr "В наборе конфликтуют имена: «%(first)s» и «%(second)s»."
+
+msgid "Could not open the file chooser."
+msgstr "Не удалось открыть диалог выбора файлов."
+
+msgid "Select only local files or folders."
+msgstr "Выберите локальные файлы или каталоги."
+
+msgid "The file list changed or is busy. Try selecting the files again."
+msgstr "Список файлов изменился или занят. Попробуйте выбрать файлы заново."
+
+msgid "The file list wasn't ready. Press F2 again to rename."
+msgstr "Список файлов ещё загружался. Нажмите F2 ещё раз, чтобы переименовать файл."
+
+msgid "Select a download folder"
+msgstr "Выберите каталог для скачивания"
+
+msgid "Upload"
+msgstr "Загрузить"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Preparing"
+msgstr "Подготовка"
+
+msgctxt "transfer"
+msgid "Cancel"
+msgstr "Отменить"
+
+msgctxt "size unit"
+msgid "B"
+msgstr "Б"
+
+msgctxt "size unit"
+msgid "KB"
+msgstr "КБ"
+
+msgctxt "size unit"
+msgid "MB"
+msgstr "МБ"
+
+msgctxt "size unit"
+msgid "GB"
+msgstr "ГБ"
+
+msgctxt "size unit"
+msgid "TB"
+msgstr "ТБ"
+
+msgctxt "size unit"
+msgid "PB"
+msgstr "ПБ"
+
+msgctxt "size unit"
+msgid "/s"
+msgstr "/с"
+
+msgid "Continue working"
+msgstr "Продолжить работу"
+
+msgid "Cancel the current transfer"
+msgstr "Отменить текущую передачу"
+
+msgid "Cannot cancel: the transfer is finishing"
+msgstr "Нельзя отменить: передача завершается"
+
+msgid "Cancelling"
+msgstr "Отмена…"
+
+msgid "Cancelled"
+msgstr "Отменено"
+
+msgid "Cancellation failed / timed out"
+msgstr "Ошибка отмены / истекло время ожидания"
+
+msgid "Cancelled; incomplete remote file removed"
+msgstr "Отменено; неполный удалённый файл удалён"
+
+msgid "Cancelled; incomplete remote file left"
+msgstr "Отменено; неполный удалённый файл оставлен"
+
+msgid "Cancelled; local partial file could not be removed"
+msgstr "Отменено; неполный локальный файл не удалось удалить"
+
+msgid "SFTP transfer cancellation failed or timed out; reconnect explicitly"
+msgstr "Не удалось отменить передачу SFTP или истекло время ожидания; требуется явное переподключение"
+
+msgid "SFTP channel was closed to stop the transfer; reconnect explicitly"
+msgstr "Канал SFTP закрыт для остановки передачи; требуется явное переподключение"
+
+msgid "Upload folder..."
+msgstr "Загрузить папку..."
+
+msgid "Select a folder to upload"
+msgstr "Выберите папку для загрузки"
+
+msgid "Scanning folder…"
+msgstr "Обход папки…"
+
+msgid "%(done)d/%(total)d files"
+msgstr "Файлы: %(done)d/%(total)d"
+
+msgid "%(done)d/%(total)d directories"
+msgstr "Каталоги: %(done)d/%(total)d"
+
+msgid "Published files: %(count)d"
+msgstr "Опубликовано файлов: %(count)d"
+
+msgid "Created directories: %(count)d"
+msgstr "Создано каталогов: %(count)d"
+
+msgid "Partial upload"
+msgstr "Частичная загрузка"
+
+msgid "Folder upload failed"
+msgstr "Не удалось загрузить папку"
+
+msgid "Download completed with skipped entries"
+msgstr "Скачивание завершено с пропусками"
+
+msgid "Partial download"
+msgstr "Скачано частично"
+
+msgid "Folder download failed"
+msgstr "Не удалось скачать папку"
+
+msgid "Symbolic link"
+msgstr "Символическая ссылка"
+
+msgid "Unsupported file type"
+msgstr "Неподдерживаемый тип файла"
+
+msgid "Invalid name"
+msgstr "Недопустимое имя"
+
+msgid "Directory name is not UTF-8"
+msgstr "Имя каталога не в UTF-8"
+
+msgid "Name collision"
+msgstr "Конфликт имён"
+
+msgid "Another mount"
+msgstr "Другая точка монтирования"
+
+msgid "Directory depth limit"
+msgstr "Достигнут предел глубины каталогов"
+
+msgid "Tree entry limit"
+msgstr "Достигнут предел числа элементов дерева"
+
+msgid "Tree path size limit"
+msgstr "Достигнут предел суммарной длины путей"
+
+msgid "Name comparison size limit"
+msgstr "Достигнут предел объёма данных для сравнения имён"
+
+msgid "Unsupported local platform"
+msgstr "Неподдерживаемая локальная платформа"
+
+msgid "Mount check failed"
+msgstr "Не удалось проверить точку монтирования"
+
+msgid "Source folder changed"
+msgstr "Исходная папка изменилась"
+
+msgid "Source subfolder changed"
+msgstr "Исходная подпапка изменилась"
+
+msgid "Source file changed"
+msgstr "Исходный файл изменился"
+
+msgid "Path not found"
+msgstr "Путь не найден"
+
+msgid "Permission denied"
+msgstr "Доступ запрещён"
+
+msgid "Local name too long"
+msgstr "Слишком длинное локальное имя"
+
+msgid "Remote name too long"
+msgstr "Слишком длинное удалённое имя"
+
+msgid "Local file error"
+msgstr "Ошибка локального файла"
+
+msgid "Local destination changed"
+msgstr "Локальная папка назначения изменилась"
+
+msgid "Not enough space at the local destination"
+msgstr "В локальной папке назначения не хватает места"
+
+msgid "The local filesystem does not support safe temporary files"
+msgstr "Локальная файловая система не поддерживает безопасные временные файлы"
+
+msgid "Could not read the remote folder"
+msgstr "Не удалось прочитать удалённую папку"
+
+msgid "Name already exists"
+msgstr "Имя уже занято"
+
+msgid "File size mismatch"
+msgstr "Размер файла не совпадает"
+
+msgid "Could not create directory"
+msgstr "Не удалось создать каталог"
+
+msgid "File transfer failed"
+msgstr "Не удалось передать файл"
+
+msgid "Connection error"
+msgstr "Ошибка соединения"
+
+msgid "Internal error"
+msgstr "Внутренняя ошибка"
+
+msgid "Skipped entries: %(count)d"
+msgstr "Пропущено: %(count)d"
+
+msgid "Failed entries: %(count)d"
+msgstr "С ошибками: %(count)d"
+
+msgid "Not started: %(count)d"
+msgstr "Не начато: %(count)d"
+
+msgid "Interrupted: %(count)d"
+msgstr "Прервано: %(count)d"
+
+msgid "Remaining temporary files: %(count)d"
+msgstr "Осталось временных файлов: %(count)d"
+
+msgid "Possible remaining temporary files: %(count)d"
+msgstr "Могло остаться временных файлов: %(count)d"
+
+msgid "Unknown file publication outcomes: %(count)d"
+msgstr "Исход публикации неизвестен для файлов: %(count)d"
+
+msgid "Unknown directory creation outcomes: %(count)d"
+msgstr "Исход создания неизвестен для каталогов: %(count)d"
+
+msgid "Folder scan incomplete"
+msgstr "Обход папки не завершён"
+
+msgid "Transfer stop unconfirmed"
+msgstr "Остановка передачи не подтверждена"
+
+msgid "Not enough space on local storage"
+msgstr "Недостаточно места на локальном носителе"
+
+msgid "Not enough space on remote storage"
+msgstr "Недостаточно места на удалённом носителе"
+
+msgid "The SFTP server could not complete the file operation"
+msgstr "Сервер SFTP не смог выполнить файловую операцию"
+
+msgid "This Paramiko build is not yet reviewed for verified uploads. Uploads are refused before any data is written; browsing, downloading and the terminal are not affected. A compatible application update is required."
+msgstr "Эта сборка Paramiko ещё не прошла проверку для подтверждаемых загрузок. Загрузки отклоняются до записи каких-либо данных; просмотр каталогов, скачивание и работа терминала не затрагиваются. Требуется совместимое обновление приложения."
+
+msgid "The transfer source changed"
+msgstr "Источник передачи изменился"
+
+msgid "Remote publication could not be confirmed. Check the destination before transferring again."
+msgstr "Не удалось подтвердить публикацию на сервере. Проверьте назначение перед повторной передачей."
+
+msgid "Cancelled. A temporary remote file may remain"
+msgstr "Отменено. На сервере мог остаться временный файл"
+
+msgid "A temporary remote file may remain"
+msgstr "На сервере мог остаться временный файл"
+
+msgid "Incomplete remote file left"
+msgstr "На сервере остался неполный файл"
+
+msgid "Local partial file could not be removed"
+msgstr "Не удалось удалить локальный неполный файл"
+
+msgid "Close the application and cancel its file transfers?"
+msgstr "Отменить передачи файлов и закрыть приложение?"
+
+msgid "Close the tab and cancel its file transfers?"
+msgstr "Отменить передачи файлов и закрыть вкладку?"
+
+msgid "Cancel transfers and close"
+msgstr "Отменить передачи и закрыть"
+
+msgid "SSH is still stopping"
+msgstr "Завершение SSH продолжается"
+
+msgid "Finishing background work…"
+msgstr "Завершение фоновых операций…"
+
+msgid "%(count)d transfer completed"
+msgid_plural "%(count)d transfers completed"
+msgstr[0] "Завершена %(count)d передача"
+msgstr[1] "Завершены %(count)d передачи"
+msgstr[2] "Завершено %(count)d передач"
+
+msgid "%(count)d transfer failed"
+msgid_plural "%(count)d transfers failed"
+msgstr[0] "Ошибка в %(count)d передаче"
+msgstr[1] "Ошибки в %(count)d передачах"
+msgstr[2] "Ошибки в %(count)d передачах"
+
+msgid "Could not save temporary upload ownership"
+msgstr "Не удалось записать принадлежность временного файла загрузки"
+
+msgid "Clean up temporary uploads…"
+msgstr "Очистить временные файлы загрузок…"
+
+msgid "Checking temporary upload files…"
+msgstr "Проверка временных файлов загрузок…"
+
+msgid "No eligible temporary files found in the inspected records."
+msgstr "В проверенных записях нет временных файлов, доступных для очистки."
+
+msgid "No temporary files can be safely cleaned up in this folder."
+msgstr "В этой папке нет временных файлов, доступных для безопасной очистки."
+
+msgid "Some registered files could not be safely verified."
+msgstr "Не удалось подтвердить, что часть файлов из реестра можно безопасно удалить."
+
+msgid "Some registered files are still in use."
+msgstr "Часть файлов из реестра ещё используется."
+
+msgid "Temporary file cleanup is unavailable for this folder."
+msgstr "Очистка временных файлов в этой папке недоступна."
+
+msgid "Removed %(removed)d · Skipped %(skipped)d · Failed %(failed)d · Unconfirmed %(uncertain)d"
+msgstr "Удалено %(removed)d · Пропущено %(skipped)d · Ошибок %(failed)d · Без подтверждения %(uncertain)d"
+
+msgid "Abandoned upload files"
+msgstr "Осиротевшие файлы загрузок"
+
+msgid "Delete selected files"
+msgstr "Удалить выбранные файлы"
+
+msgid "Select the temporary files to delete permanently from this folder."
+msgstr "Выберите временные файлы для окончательного удаления из этой папки."
+
+msgid "Only part of the registry could be shown."
+msgstr "Показана только часть реестра."
+
+msgid "%(count)d file selected"
+msgid_plural "%(count)d files selected"
+msgstr[0] "Выбран %(count)d файл"
+msgstr[1] "Выбрано %(count)d файла"
+msgstr[2] "Выбрано %(count)d файлов"
+
+msgid "Skipped files were missing, active or no longer matched the registry."
+msgstr "Пропущенные файлы отсутствуют, ещё используются или перестали совпадать с реестром."
+
+msgid "A server cannot be used as a hop for itself"
+msgstr "Сервер не может быть промежуточным узлом сам для себя"
+
+msgid "A hop server was not found in the catalog"
+msgstr "Узел пересылки (hop) не найден в каталоге"
+
+msgid "A hop is listed more than once in the route"
+msgstr "Один и тот же узел пересылки указан в маршруте несколько раз"
+
+msgid "The route forms a cycle"
+msgstr "Маршрут содержит циклическую ссылку"
+
+msgid "A hop with its own route cannot be used as a hop in another route"
+msgstr "Узел со своим маршрутом не может использоваться как hop в другом маршруте"
+
+msgid "A route cannot have more than %(limit)s hops"
+msgstr "Маршрут не может содержать более %(limit)s hop"
+
+msgid "The server for this route was not found"
+msgstr "Сервер для этого маршрута не найден"
+
+msgid "Route hops must be an ordered list of server IDs"
+msgstr "Список hop маршрута должен быть упорядоченным списком идентификаторов серверов"
+
+msgid "This server uses a hop route; direct connection is not available"
+msgstr "Для этого сервера задан маршрут через hop; прямое подключение недоступно"
+
+msgid "The hop order in the saved route is invalid"
+msgstr "Нарушен порядок позиций hop в сохранённом маршруте"
+
+msgid "Bind address must be a specific IP address, not a wildcard or empty value"
+msgstr "Адрес привязки должен быть конкретным IP-адресом, а не пустым значением или адресом всех интерфейсов"
+
+msgid "Bind address must be an IPv4 or IPv6 address"
+msgstr "Адрес привязки должен быть IPv4- или IPv6-адресом"
+
+msgid "Bind address version does not match the selected address family"
+msgstr "Версия IP-адреса привязки не совпадает с выбранным семейством адресов"
+
+msgid "Dynamic SOCKS rules must not have a fixed destination"
+msgstr "Правила динамического SOCKS-перенаправления не должны иметь фиксированного назначения"
+
+msgid "Local and remote tunnel rules require a target host and port"
+msgstr "Для правил локального и удалённого перенаправления нужны адрес и порт назначения"
+
+msgid "An external bind address requires explicit local approval"
+msgstr "Внешний адрес привязки требует явного локального разрешения"
+
+msgid "Tunnel rule kind is invalid"
+msgstr "Недопустимый тип правила туннеля"
+
+msgid "Tunnel address family is invalid"
+msgstr "Недопустимое семейство адресов туннеля"
+
+msgid "Rule identifiers in a tunnel profile must be unique"
+msgstr "Идентификаторы правил в профиле туннеля должны быть уникальны"
+
+msgid "A tunnel profile must contain between 1 and %(limit)s rules"
+msgstr "Профиль туннеля должен содержать от 1 до %(limit)s правил"
+
+msgid "The tunnel profile belongs to a different server"
+msgstr "Профиль туннеля принадлежит другому серверу"
+
+msgid "The rule order in the tunnel profile is invalid"
+msgstr "Нарушен порядок правил в профиле туннеля"
+
+msgid "A server can have at most %(limit)s tunnel profiles"
+msgstr "На одном сервере может быть не более %(limit)s профилей туннелей"
+
+msgid "Add hop"
+msgstr "Добавить hop"
+
+msgid "Authentication prompt timed out on %(stage)s"
+msgstr "Истекло время ожидания ввода на ступени: %(stage)s"
+
+msgid "Authentication prompt timed out; stage not determined"
+msgstr "Истекло время ожидания ввода; ступень не определена"
+
+msgid "Direct (use fields above)"
+msgstr "Напрямую (использовать поля выше)"
+
+msgid "Jump hosts"
+msgstr "Промежуточные узлы (hop)"
+
+msgid "Move hop down"
+msgstr "Переместить hop ниже"
+
+msgid "Move hop up"
+msgstr "Переместить hop выше"
+
+msgid "No available hop servers"
+msgstr "Нет доступных промежуточных серверов"
+
+msgid "Remove selected hop"
+msgstr "Удалить выбранный hop"
+
+msgid "Route SSH exited (code %(code)s); failure stage is not determined (see terminal output)"
+msgstr "SSH маршрута завершён (код %(code)s); ступень сбоя не определена (см. вывод терминала)"
+
+msgid "Route SSH stopped before completing; failure stage is not determined (see terminal output)"
+msgstr "SSH маршрута остановлен до завершения; ступень сбоя не определена (см. вывод терминала)"
+
+msgid "Route configuration is invalid; direct connection was not started"
+msgstr "Конфигурация маршрута некорректна; прямое подключение не запускалось"
+
+msgid "Route connection cancelled"
+msgstr "Подключение маршрута отменено"
+
+msgid "Route connection deadline exceeded; current stage: %(stage)s"
+msgstr "Превышен общий предел времени подключения маршрута; текущая ступень: %(stage)s"
+
+msgid "Route connection timed out; stage not determined"
+msgstr "Истекло время подключения маршрута; ступень не определена"
+
+msgid "Route stage %(stage)s: SSH agent unavailable; check SSH_AUTH_SOCK and the running agent"
+msgstr "Ступень маршрута %(stage)s: SSH-агент недоступен; проверьте SSH_AUTH_SOCK и запущенный агент"
+
+msgid "Route stage %(stage)s: key file unavailable; check the path and read permissions"
+msgstr "Ступень маршрута %(stage)s: файл ключа недоступен; проверьте путь и права чтения"
+
+msgid "Route stage timed out on %(stage)s (network or non-interactive stage limit)"
+msgstr "Истек предел времени ступени на %(stage)s (сетевой или неинтерактивный предел ступени)"
+
+msgid "Saved route"
+msgstr "Сохранённый маршрут"
+
+msgid "hop %(index)s (%(endpoint)s)"
+msgstr "hop %(index)s (%(endpoint)s)"
+
+msgid "stage not determined"
+msgstr "ступень не определена"
+
+msgid "target (%(endpoint)s)"
+msgstr "целевой узел (%(endpoint)s)"
+
+msgid "DNS resolution"
+msgstr "Разрешение DNS"
+
+msgid "TCP connection"
+msgstr "TCP-подключение"
+
+msgid "Direct-tcpip channel"
+msgstr "Канал direct-tcpip"
+
+msgid "SSH handshake"
+msgstr "SSH-рукопожатие"
+
+msgid "Host key verification"
+msgstr "Проверка ключа узла"
+
+msgid "Authentication"
+msgstr "Аутентификация"
+
+msgid "SFTP initialization"
+msgstr "Инициализация SFTP"
+
+msgid "SFTP jump hop %(hop)d (%(endpoint)s) stage %(stage)s: %(error)s"
+msgstr "SFTP, промежуточный узел %(hop)d (%(endpoint)s), ступень «%(stage)s»: %(error)s"
+
+msgid "SFTP target (%(endpoint)s) stage %(stage)s: %(error)s"
+msgstr "SFTP, конечный узел (%(endpoint)s), ступень «%(stage)s»: %(error)s"
+
+msgid "Jump hop"
+msgstr "Промежуточный узел"
+
+msgid "A tunnel could not start automatically. Select its profile for details."
+msgstr "Не удалось автоматически запустить туннель. Выберите его профиль для просмотра подробностей."
+
+msgid "Add rule"
+msgstr "Добавить правило"
+
+msgid "Address family"
+msgstr "Семейство адресов"
+
+msgid "An installed forwarding rule does not verify target reachability."
+msgstr "Установка правила перенаправления не подтверждает доступность целевой службы."
+
+msgid "Approve the exposure of these rules before saving."
+msgstr "Перед сохранением подтвердите возможную внешнюю доступность этих правил."
+
+msgid "Autostart requires unattended authentication. Start this profile manually."
+msgstr "Для автозапуска нужен вход без участия пользователя. Запустите этот профиль вручную."
+
+msgid "Check the connection and use Start for interactive authentication or host trust."
+msgstr "Проверьте подключение и нажмите «Запустить» для ручной аутентификации или подтверждения ключа хоста."
+
+msgid "Checking for previous tunnel attempts…"
+msgstr "Проверка предыдущих попыток запуска туннелей…"
+
+msgid "Cleanup incomplete"
+msgstr "Очистка не завершена"
+
+msgid "Cleanup incomplete. Use Stop to retry."
+msgstr "Очистка не завершена. Нажмите «Остановить», чтобы повторить её."
+
+msgid "Connection"
+msgstr "Подключение"
+
+msgid "Connection lost"
+msgstr "Связь потеряна"
+
+msgid "Could not load tunnel profiles."
+msgstr "Не удалось загрузить профили туннелей."
+
+msgid "Could not open the tunnel authentication terminal."
+msgstr "Не удалось открыть терминал аутентификации туннеля."
+
+msgid "Could not read tunnel autostart settings. Open a profile to start it manually."
+msgstr "Не удалось прочитать настройки автозапуска туннелей. Откройте профиль, чтобы запустить его вручную."
+
+msgid "Could not start the tunnel. Check the saved connection and rules."
+msgstr "Не удалось запустить туннель. Проверьте сохранённое подключение и правила."
+
+msgid "Delete this rule from the profile?"
+msgstr "Удалить это правило из профиля?"
+
+msgid "Delete this tunnel profile and its rules?"
+msgstr "Удалить профиль туннеля и его правила?"
+
+msgid "Dynamic SOCKS"
+msgstr "Динамический SOCKS"
+
+msgid "Edit the profile and approve rule exposure before starting."
+msgstr "Перед запуском откройте профиль и подтвердите возможную внешнюю доступность правил."
+
+msgid "Empty uses loopback"
+msgstr "Пустое поле означает loopback"
+
+msgid "Failed"
+msgstr "Ошибка"
+
+msgid "Forwarding rules installed"
+msgstr "Правила перенаправления установлены"
+
+msgid "Forwarding type"
+msgstr "Тип перенаправления"
+
+msgid "Forwarding was refused. Check whether the port is in use and whether the server permits forwarding."
+msgstr "Перенаправление отклонено. Проверьте, не занят ли порт и разрешает ли сервер перенаправление."
+
+msgid "I approve the exposure of these rules"
+msgstr "Подтверждаю возможную внешнюю доступность этих правил"
+
+msgid "Installed · SSH acknowledged, actual bind unverified"
+msgstr "Установлено · SSH подтвердил запрос, фактическая привязка не проверена"
+
+msgid "Installed · local listener verified"
+msgstr "Установлено · локальный слушатель подтверждён"
+
+msgid "Listen port"
+msgstr "Порт слушателя"
+
+msgid "Local forwarding"
+msgstr "Локальное перенаправление"
+
+msgid "New profile"
+msgstr "Новый профиль"
+
+msgid "Previous tunnel cleanup is unconfirmed. Retry recovery before starting tunnels."
+msgstr "Очистка предыдущей попытки не подтверждена. Повторите восстановление перед запуском туннелей."
+
+msgid "Profile name"
+msgstr "Имя профиля"
+
+msgid "Remote forwarding"
+msgstr "Удалённое перенаправление"
+
+msgid "Remote forwarding can expose a listener beyond loopback. The server controls the actual bind through GatewayPorts, PermitListen and AllowTcpForwarding."
+msgstr "При удалённом перенаправлении слушатель может быть доступен за пределами loopback. Фактическую привязку определяют настройки сервера GatewayPorts, PermitListen и AllowTcpForwarding."
+
+msgid "Remote listener withdrawal is unverified."
+msgstr "Снятие удалённого слушателя не проверено."
+
+msgid "Requested bind IP"
+msgstr "Запрашиваемый IP привязки"
+
+msgid "Restart"
+msgstr "Перезапустить"
+
+msgid "Retry recovery"
+msgstr "Повторить восстановление"
+
+msgid "Rule {number}."
+msgstr "Правило {number}."
+
+msgid "SSH tunnels"
+msgstr "SSH-туннели"
+
+msgid "SSH tunnels require attention"
+msgstr "Проверьте SSH-туннели"
+
+msgid "Showing rules from the last attempt. Start or restart to apply saved changes."
+msgstr "Показаны правила из последней попытки. Запустите или перезапустите туннель, чтобы применить сохранённые изменения."
+
+msgid "Start"
+msgstr "Запустить"
+
+msgid "Start this profile automatically on this device"
+msgstr "Автоматически запускать этот профиль на данном устройстве"
+
+msgid "Starting…"
+msgstr "Запуск…"
+
+msgid "Stop"
+msgstr "Остановить"
+
+msgid "Stopped"
+msgstr "Остановлено"
+
+msgid "Stopping SSH tunnels…"
+msgstr "Остановка SSH-туннелей…"
+
+msgid "Stopping…"
+msgstr "Остановка…"
+
+msgid "Target host"
+msgstr "Целевой хост"
+
+msgid "Target port"
+msgstr "Целевой порт"
+
+msgid "The requested local listener could not be verified."
+msgstr "Не удалось подтвердить запрошенный локальный слушатель."
+
+msgid "The saved tunnel profile could not be found."
+msgstr "Сохранённый профиль туннеля не найден."
+
+msgid "The selected key or SSH agent is unavailable."
+msgstr "Выбранный ключ или SSH-агент недоступен."
+
+msgid "Tunnel authentication"
+msgstr "Аутентификация туннеля"
+
+msgid "Tunnel cleanup incomplete. Close the window again to retry."
+msgstr "Очистка туннелей не завершена. Закройте окно ещё раз, чтобы повторить её."
+
+msgid "Tunnel profile"
+msgstr "Профиль туннеля"
+
+msgid "Tunnel rule"
+msgstr "Правило туннеля"
+
+msgid "Tunnel runtime is locked or unavailable. Close other instances and retry recovery."
+msgstr "Каталог ресурсов туннелей заблокирован или недоступен. Закройте другие экземпляры приложения и повторите восстановление."
+
+msgid "Tunnel startup failed"
+msgstr "Не удалось запустить туннель"
+
+msgid "Tunnel startup timed out."
+msgstr "Истекло время запуска туннеля."
+
+msgid "Use the OpenSSH prompt to authenticate this tunnel."
+msgstr "Для аутентификации туннеля ответьте на запрос OpenSSH."
+
+msgid "Stop the tunnel before deleting its profile."
+msgstr "Остановите туннель перед удалением профиля."
+
+msgid "Document"
+msgstr "Документ"
+
+msgid "Folders"
+msgstr "Папки"
+
+msgid "Tunnel profiles"
+msgstr "Профили туннелей"
+
+msgid "Forwarding rules"
+msgstr "Правила перенаправления"
+
+msgid "Catalog transfer cancelled."
+msgstr "Перенос каталога отменён."
+
+msgid "Unsupported catalog JSON version."
+msgstr "Версия JSON каталога не поддерживается."
+
+msgid "Use a UTF-8 catalog JSON file."
+msgstr "Выберите JSON каталога в кодировке UTF-8."
+
+msgid "The file contains malformed JSON."
+msgstr "Файл содержит некорректный JSON."
+
+msgid "A JSON object contains a duplicate field."
+msgstr "В объекте JSON повторяется поле."
+
+msgid "More than one record has the same identifier."
+msgstr "Несколько записей имеют один идентификатор."
+
+msgid "Required fields are missing or have the wrong type."
+msgstr "Не хватает обязательных полей или их тип неверен."
+
+msgid "A record contains an invalid value."
+msgstr "Запись содержит недопустимое значение."
+
+msgid "The catalog JSON exceeds the 16 MiB limit."
+msgstr "Размер JSON каталога превышает 16 МиБ."
+
+msgid "The catalog JSON has too many objects or levels of nesting."
+msgstr "В JSON каталога слишком много объектов или уровней вложенности."
+
+msgid "A catalog reference points to a missing record."
+msgstr "Ссылка указывает на отсутствующую запись каталога."
+
+msgid "Folder hierarchy contains a cycle."
+msgstr "В иерархии папок обнаружен цикл."
+
+msgid "The folder hierarchy is too deep for the catalog tree."
+msgstr "Иерархия папок слишком глубока для отображения в каталоге."
+
+msgid "A route refers to a missing jump server."
+msgstr "Маршрут ссылается на отсутствующий промежуточный сервер."
+
+msgid "The jump routes contain a cycle."
+msgstr "В маршрутах через промежуточные серверы обнаружен цикл."
+
+msgid "A jump server has its own jump route."
+msgstr "У промежуточного сервера задан собственный маршрут."
+
+msgid "A server is listed as a jump in its own route."
+msgstr "Сервер указан как промежуточный в собственном маршруте."
+
+msgid "A route repeats a jump server."
+msgstr "Промежуточный сервер повторяется в маршруте."
+
+msgid "A route has more than eight jumps."
+msgstr "В маршруте больше восьми промежуточных серверов."
+
+msgid "A server has too many tunnel profiles."
+msgstr "У сервера слишком много профилей туннелей."
+
+msgid "A server requires a valid local key path."
+msgstr "Для сервера требуется корректный локальный путь к ключу."
+
+msgid "The source file changed. Open it again for a new preview."
+msgstr "Исходный файл изменился. Откройте его заново для предпросмотра."
+
+msgid "The catalog changed. Open the file again for a new preview."
+msgstr "Каталог изменился. Откройте файл заново для предпросмотра."
+
+msgid "Could not create a catalog backup. Import stopped."
+msgstr "Не удалось создать резервную копию каталога. Импорт остановлен."
+
+msgid "Select a regular local JSON file."
+msgstr "Выберите обычный локальный файл JSON."
+
+msgid "Select a regular destination outside the live catalog database files."
+msgstr "Выберите обычный файл, отдельный от файлов рабочей базы каталога."
+
+msgid "The destination changed. Select it again to export."
+msgstr "Файл назначения изменился. Выберите его заново для экспорта."
+
+msgid "Confirm replacement of the destination file."
+msgstr "Подтвердите замену файла назначения."
+
+msgid "%(section)s, record %(row)d: %(error)s"
+msgstr "%(section)s, запись %(row)d: %(error)s"
+
+msgid "Cancelling catalog transfer…"
+msgstr "Отмена переноса каталога…"
+
+msgid "Export catalog"
+msgstr "Экспорт каталога"
+
+msgid "Import catalog"
+msgstr "Импорт каталога"
+
+msgid "Select a local filesystem path."
+msgstr "Выберите путь в локальной файловой системе."
+
+msgid "Cancel transfer"
+msgstr "Отменить перенос"
+
+msgid "Cancel catalog transfer"
+msgstr "Отменить перенос каталога"
+
+msgid "Could not check the export destination."
+msgstr "Не удалось проверить файл назначения."
+
+msgid "Replace export file?"
+msgstr "Заменить файл экспорта?"
+
+msgid "Replace"
+msgstr "Заменить"
+
+msgid "Checking export destination…"
+msgstr "Проверка файла назначения…"
+
+msgid "Could not export the catalog."
+msgstr "Не удалось экспортировать каталог."
+
+msgid "Catalog exported."
+msgstr "Каталог экспортирован."
+
+msgid "Catalog exported. Could not confirm directory synchronization."
+msgstr "Каталог экспортирован. Не удалось подтвердить синхронизацию каталога назначения с диском."
+
+msgid "Exporting catalog…"
+msgstr "Экспорт каталога…"
+
+msgid "Could not read the catalog JSON."
+msgstr "Не удалось прочитать JSON каталога."
+
+msgid "Import cannot continue"
+msgstr "Импорт невозможен"
+
+msgid "Preparing catalog preview…"
+msgstr "Подготовка предпросмотра каталога…"
+
+msgid "Import"
+msgstr "Импортировать"
+
+msgid "Could not apply the catalog import."
+msgstr "Не удалось применить импорт каталога."
+
+msgid "Catalog imported. Backup: %(file)s"
+msgstr "Каталог импортирован. Резервная копия: %(file)s"
+
+msgid "Importing catalog…"
+msgstr "Импорт каталога…"
+
+msgid "Path in file: %(path)s"
+msgstr "Путь в файле: %(path)s"
+
+msgid "Additional conflicts: %(count)d"
+msgstr "Остальные конфликты: %(count)d"
+
+msgid "Unknown fields will be ignored."
+msgstr "Неизвестные поля будут пропущены."
+
+msgid "Choose how to handle profiles with non-loopback binds."
+msgstr "Выберите, как обработать профили с привязкой к адресам вне loopback."
+
+msgid "Profiles with non-loopback binds"
+msgstr "Профили с привязкой к адресам вне loopback"
+
+msgid "Choose how to handle these profiles"
+msgstr "Выберите действие для этих профилей"
+
+msgid "Keep profiles with external bind approval off"
+msgstr "Сохранить профили с выключенным разрешением внешней привязки"
+
+msgid "Skip these profiles"
+msgstr "Пропустить эти профили"
+
+msgid "Servers"
+msgstr "Серверы"
+
+msgid "Records in the plan (up to 24 shown)"
+msgstr "Записи в плане (показано до 24)"
+
+msgid "%(count)d server needs a local SSH key. You can configure it after import."
+msgid_plural "%(count)d servers need a local SSH key. You can configure them after import."
+msgstr[0] "Для %(count)d сервера требуется локальный SSH-ключ. Его можно настроить после импорта."
+msgstr[1] "Для %(count)d серверов требуются локальные SSH-ключи. Их можно настроить после импорта."
+msgstr[2] "Для %(count)d серверов требуются локальные SSH-ключи. Их можно настроить после импорта."
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Bind address"
+msgstr "Адрес привязки"
+
+msgid "Choose Create copies to keep the intended gateways for these connections."
+msgstr "Выберите «Создать копии», чтобы сохранить шлюзы этих подключений."
+
+msgid "Choose Create copies to keep these records in the intended folders."
+msgstr "Выберите «Создать копии», чтобы сохранить папки этих записей."
+
+msgid "Choose Create copies to keep these tunnel profiles with their intended servers."
+msgstr "Выберите «Создать копии», чтобы сохранить привязку этих туннелей к серверам."
+
+msgid "Choose destination…"
+msgstr "Выбрать файл…"
+
+msgid "Configure SSH key…"
+msgstr "Настроить SSH-ключ…"
+
+msgid "Configure keys…"
+msgstr "Настроить ключи…"
+
+msgid "Confirm replacement of the listed records."
+msgstr "Подтвердите замену показанных записей."
+
+msgid "Create copies"
+msgstr "Создать копии"
+
+msgid "Details"
+msgstr "Подробности"
+
+msgid "Export to JSON…"
+msgstr "Экспорт в JSON…"
+
+msgid "Found"
+msgstr "Найдено"
+
+msgid "Host"
+msgstr "Хост"
+
+msgid "Import from JSON…"
+msgstr "Импорт из JSON…"
+
+msgid "Include SSH key file paths"
+msgstr "Включить пути к файлам SSH-ключей"
+
+msgid "JSON version %(version)d"
+msgstr "Версия JSON %(version)d"
+
+msgid "Jump routes"
+msgstr "Маршруты через шлюзы"
+
+msgid "No key selected here."
+msgstr "Ключ пока не выбран."
+
+msgid "Only file paths are included. Private keys stay on this computer."
+msgstr "В JSON попадут только пути к файлам. Закрытые ключи останутся на этом компьютере."
+
+msgid "Records to replace: %(count)d"
+msgstr "Записей к замене: %(count)d"
+
+msgid "Replace existing records"
+msgstr "Заменить существующие"
+
+msgid "Replace existing records?"
+msgstr "Заменить существующие записи?"
+
+msgid "Replacement would change the connection used by these local tunnel profiles."
+msgstr "Замена изменит подключение для этих локальных профилей туннелей."
+
+msgid "Replacement would change the gateways used by these existing connections."
+msgstr "Замена изменит шлюзы этих существующих подключений."
+
+msgid "SSH key paths are ready for this import."
+msgstr "Пути к SSH-ключам указаны."
+
+msgid "SSH keys"
+msgstr "SSH-ключи"
+
+msgid "Select a private SSH key for %(server)s before connecting."
+msgstr "Перед подключением выберите закрытый SSH-ключ для %(server)s."
+
+msgid "Selected key: %(path)s"
+msgstr "Выбранный ключ: %(path)s"
+
+msgid "Skip"
+msgstr "Пропустить"
+
+msgid "Skip existing records"
+msgstr "Пропустить существующие"
+
+msgid "The %(field)s field contains a null character."
+msgstr "Поле «%(field)s» содержит нулевой символ."
+
+msgid "There are no changes to apply."
+msgstr "Нет изменений для применения."
+
+msgid "These existing records will be updated. Other records will stay as they are."
+msgstr "Будут обновлены только перечисленные записи."
+
+msgid "These records have no unique match for replacement."
+msgstr "Для этих записей нет однозначного соответствия для замены."
+
+msgid "This field contains a null character"
+msgstr "Поле содержит нулевой символ"
+
+msgid "This import plan cannot be applied."
+msgstr "Этот вариант импорта неприменим."
+
+msgid "Update"
+msgstr "Обновить"
+
+msgid "Updating import preview…"
+msgstr "Обновление предпросмотра…"
+
+msgid "Use SSH key paths from the file"
+msgstr "Использовать пути к SSH-ключам из файла"
+
+msgid "Value"
+msgstr "Значение"
+
+msgid "When records already exist"
+msgstr "Если записи уже существуют"
+
+msgid "Conflicts"
+msgstr "Конфликты"
+
+msgid "Routes"
+msgstr "Маршруты"
+
+msgid "Tunnels"
+msgstr "Туннели"
+
+msgid "Conflicting records: %(names)s"
+msgstr "Конфликтующие записи: %(names)s"
+
+msgid "Choose Create copies to give the folders and servers separate identities."
+msgstr "Выберите «Создать копии», чтобы разделить конфликтующие папки и серверы."
+
+msgid "ProxyJump routes will be removed"
+msgstr "Маршруты ProxyJump будут удалены"
+
+msgid "%(server)s: the existing ProxyJump route will be removed. Future connections will be direct."
+msgstr "%(server)s: существующий маршрут ProxyJump будет удалён. Последующие подключения будут прямыми."
+
+# T043a — импорт конфигурации SSH
+
+msgid "Import from SSH config…"
+msgstr "Импорт из SSH config…"
+
+msgid "Import from SSH config"
+msgstr "Импорт из SSH config"
+
+msgid "Import and export connections"
+msgstr "Импорт и экспорт подключений"
+
+msgid "Use your SSH configuration or choose a different file."
+msgstr "Откройте свою конфигурацию SSH или выберите другой файл."
+
+msgid "Choose file…"
+msgstr "Выбрать файл…"
+
+msgid "Open ~/.ssh/config"
+msgstr "Открыть ~/.ssh/config"
+
+msgid "Preparing SSH host preview…"
+msgstr "Подготовка предпросмотра хостов SSH…"
+
+msgid "The SSH configuration file was not found."
+msgstr "Файл конфигурации SSH не найден."
+
+msgid "The SSH configuration file could not be opened for reading."
+msgstr "Не удалось открыть файл конфигурации SSH для чтения."
+
+msgid "Choose a regular local SSH configuration file."
+msgstr "Выберите обычный локальный файл конфигурации SSH."
+
+msgid "The SSH configuration is too large to import."
+msgstr "Файл конфигурации SSH слишком велик для импорта."
+
+msgid "The SSH configuration must be a UTF-8 text file."
+msgstr "Конфигурация SSH должна быть текстовым файлом в кодировке UTF-8."
+
+msgid "The SSH configuration contains a null or other control character."
+msgstr "В конфигурации SSH есть нулевой или другой управляющий символ."
+
+msgid "Line %(line)d is not a supported SSH configuration line."
+msgstr "Не удалось разобрать строку %(line)d конфигурации SSH."
+
+msgid "Could not read the SSH configuration."
+msgstr "Не удалось прочитать конфигурацию SSH."
+
+msgid "Wildcard or negated Host patterns are not imported."
+msgstr "Шаблоны Host с подстановочными символами или отрицанием пропущены."
+
+msgid "Match conditions are not evaluated."
+msgstr "Условия Match не вычисляются."
+
+msgid "An option outside the import subset was ignored."
+msgstr "Параметр пропущен при импорте."
+
+msgid "An Include directive was skipped."
+msgstr "Директива Include пропущена."
+
+msgid "ProxyCommand is unsupported, including when combined with ProxyJump."
+msgstr "ProxyCommand не поддерживается, в том числе вместе с ProxyJump."
+
+msgid "An unsupported option may change how this host connects."
+msgstr "Неподдерживаемый параметр может изменить подключение к этому хосту."
+
+msgid "A wildcard or Match block may change how this host connects."
+msgstr "Шаблон Host или блок Match может изменить подключение к этому хосту."
+
+msgid "A repeated option differs. The first value is kept."
+msgstr "Параметр повторён с другим значением. Используется первое значение."
+
+msgid "An option has an unsupported value or quoting."
+msgstr "У параметра неподдерживаемое значение или кавычки."
+
+msgid "The address, username or port is invalid or missing."
+msgstr "Адрес, имя пользователя или порт отсутствуют либо указаны неверно."
+
+msgid "An authentication option cannot be represented."
+msgstr "Параметр аутентификации не поддерживается."
+
+msgid "Several IdentityFile values are set. Choose a key after import."
+msgstr "Указано несколько IdentityFile. Выберите ключ после импорта."
+
+msgid "This IdentityFile path cannot be used. Choose a key after import."
+msgstr "Этот путь IdentityFile нельзя использовать. Выберите ключ после импорта."
+
+msgid "ProxyJump has more than eight hops."
+msgstr "В маршруте ProxyJump больше восьми промежуточных серверов."
+
+msgid "ProxyJump contains an invalid address, user or port."
+msgstr "В ProxyJump неверный адрес, пользователь или порт."
+
+msgid "ProxyJump repeats a gateway or points back to the destination."
+msgstr "Маршрут ProxyJump повторяет промежуточный сервер или ссылается на сам хост."
+
+msgid "ProxyJump refers to a gateway without an exact Host entry."
+msgstr "В ProxyJump указан промежуточный сервер без точной записи Host."
+
+msgid "A ProxyJump gateway has unsupported or ambiguous settings."
+msgstr "У промежуточного сервера ProxyJump неподдерживаемые или неоднозначные настройки."
+
+msgid "A gateway has its own ProxyJump. Nested routes and cycles are unsupported."
+msgstr "У промежуточного сервера есть свой ProxyJump. Вложенные маршруты и циклы не поддерживаются."
+
+msgid "Line %(line)d — %(message)s"
+msgstr "Строка %(line)d — %(message)s"
+
+msgid "SSH key to configure after import"
+msgstr "Ключ SSH нужно настроить после импорта"
+
+msgid "SSH key: %(path)s"
+msgstr "Ключ SSH: %(path)s"
+
+msgid "Direct"
+msgstr "Напрямую"
+
+msgid "Route gateway with its own address, user and port"
+msgstr "Промежуточный сервер маршрута со своим адресом, пользователем и портом"
+
+msgid "Search hosts"
+msgstr "Поиск хостов"
+
+msgid "Select all"
+msgstr "Выбрать все"
+
+msgid "Deselect all"
+msgstr "Снять выделение"
+
+msgid "Host alias"
+msgstr "Алиас Host"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "This file contains no SSH hosts that can be imported."
+msgstr "В этом файле нет хостов SSH, доступных для импорта."
+
+msgid "Destination folder"
+msgstr "Папка назначения"
+
+msgid "Add required gateways"
+msgstr "Добавить необходимые серверы"
+
+msgid "Use compatible catalog gateways"
+msgstr "Использовать серверы из каталога"
+
+msgid "Selected hosts: %(count)d"
+msgstr "Выбрано хостов: %(count)d"
+
+msgid "%(host)s requires %(gateway)s, but the catalog entry differs. Choose copies or deselect this host."
+msgstr "Для подключения к %(host)s требуется %(gateway)s, но запись в каталоге отличается. Выберите создание копий или снимите выделение с хоста."
+
+msgid "%(host)s requires %(gateway)s. You can use the matching catalog gateway."
+msgstr "Для подключения к %(host)s требуется промежуточный сервер %(gateway)s. Можно использовать подходящую запись из каталога."
+
+msgid "%(host)s requires the jump server %(gateway)s."
+msgstr "Для подключения к %(host)s требуется промежуточный сервер %(gateway)s."
+
+msgid "Several catalog entries use this alias."
+msgstr "Этот алиас используют несколько записей каталога."
+
+msgid "The alias exists with a different address."
+msgstr "У записи с этим алиасом другой адрес."
+
+msgid "The alias exists with a different port."
+msgstr "У записи с этим алиасом другой порт."
+
+msgid "The alias exists with a different username."
+msgstr "У записи с этим алиасом другое имя пользователя."
+
+msgid "The alias exists with different authentication or key settings."
+msgstr "У записи с этим алиасом другой способ аутентификации или настройки ключа."
+
+msgid "The alias exists with a different route."
+msgstr "У записи с этим алиасом другой маршрут."
+
+msgid "The alias exists and still needs a local key."
+msgstr "Запись с этим алиасом уже существует и ожидает настройки ключа."
+
+msgid "An equivalent host already exists."
+msgstr "Такой хост уже есть в каталоге."
+
+msgid "The same address and port are used by %(name)s."
+msgstr "Те же адрес и порт использует запись %(name)s."
+
+msgid "New alias in the catalog: %(name)s."
+msgstr "Новый алиас в каталоге: %(name)s."
+
+msgid "To add: %(add)d   ·   To skip: %(skip)d"
+msgstr "Добавить: %(add)d   ·   Пропустить: %(skip)d"
+
+msgid "Catalog matches: %(count)d"
+msgstr "Совпадений в каталоге: %(count)d"
+
+msgid "See Details for all required gateways."
+msgstr "Все необходимые серверы перечислены в разделе «Подробности»."
+
+msgid "Hosts awaiting local key setup: %(count)d"
+msgstr "Хостов, для которых нужно настроить ключ: %(count)d"
+
+msgid "ProxyJump"
+msgstr "ProxyJump"
+
+msgid "Notices %(first)d–%(last)d"
+msgstr "Сообщения %(first)d–%(last)d"
+
+msgid "%(action)s %(gateway)s · %(user)s · port %(port)d · dependent hosts: %(count)d"
+msgstr "%(action)s %(gateway)s · %(user)s · порт %(port)d · зависимых хостов: %(count)d"
+
+msgid "Address: %(address)s"
+msgstr "Адрес: %(address)s"
+
+msgid "Add a gateway or use the matching catalog gateway"
+msgstr "Добавить шлюз или использовать подходящую запись из каталога"
+
+msgid "Use the matching catalog gateway"
+msgstr "Использовать подходящий шлюз из каталога"
+
+msgid "Add this gateway"
+msgstr "Добавить этот шлюз"
+
+msgid "The catalog entry differs. Choose copies or deselect the dependent hosts."
+msgstr "Запись в каталоге отличается. Выберите создание копий или снимите выделение с зависимых хостов."
+
+msgid "Required gateway"
+msgstr "Требуется шлюз"
+
+msgid "Reused gateway"
+msgstr "Шлюз из каталога"
+
+msgid "Using the existing gateway"
+msgstr "Используется существующий шлюз"
+
+msgid "ProxyJump: %(route)s"
+msgstr "ProxyJump: %(route)s"
+
+msgid "Hosts to add (%(count)d)"
+msgstr "Добавляемые хосты (%(count)d)"
+
+msgid "Hosts to skip (%(count)d)"
+msgstr "Пропускаемые хосты (%(count)d)"
+
+msgid "Existing record — unchanged"
+msgstr "Существующая запись — без изменений"
+
+msgid "Catalog matches (%(count)d)"
+msgstr "Совпадения в каталоге (%(count)d)"
+
+msgid "Source file notices"
+msgstr "Сообщения об исходном файле"
+
+msgid "Logging"
+msgstr "Журналирование"
+
+msgid "Enable logging"
+msgstr "Включить журналирование"
+
+msgid "Log level"
+msgstr "Уровень журналирования"
+
+msgid "Open log folder"
+msgstr "Открыть папку журналов"
+
+msgid "Current: {state} · Saved: {saved}"
+msgstr "Сейчас: {state} · Сохранено: {saved}"
+
+msgid "Off"
+msgstr "Выкл."
+
+msgid "Temporary override: {source}"
+msgstr "Временная настройка: {source}"
+
+msgid "DEBUG records additional diagnostic information and increases log file size."
+msgstr "DEBUG записывает подробную диагностическую информацию и увеличивает размер журналов."
+
+msgid "Could not open the log folder."
+msgstr "Не удалось открыть папку журналов."
+
+msgid "The log folder does not exist or is inaccessible."
+msgstr "Папка журналов не существует или недоступна."
+
+msgid "Logging stopped because the log file could not be written."
+msgstr "Журналирование остановлено: не удалось записать данные в файл журнала."
+
+msgid "Unavailable"
+msgstr "Недоступно"
+
+msgid "Help"
+msgstr "Справка"
+
+msgid "About the application"
+msgstr "О приложении"
+
+msgid "SSH and SFTP connection manager for Linux."
+msgstr "Менеджер SSH- и SFTP-подключений для Linux."
+
+msgid "System information"
+msgstr "Информация о системе"
+
+msgid "Copy system information"
+msgstr "Скопировать информацию о системе"
+
+msgid "System information copied."
+msgstr "Информация о системе скопирована."
+
+msgid "OS"
+msgstr "ОС"
+
+msgid "Architecture"
+msgstr "Архитектура"
+
+msgid "Display backend"
+msgstr "Графическая подсистема"

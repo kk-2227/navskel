@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Navskel
+Comment=SSH server catalog and SFTP
+Comment[ru]=Каталог SSH-серверов и SFTP
+Exec=navskel
+Icon=io.github.kk_2227.Navskel
+Terminal=false
+Categories=Network;RemoteAccess;
+StartupWMClass=io.github.kk_2227.Navskel

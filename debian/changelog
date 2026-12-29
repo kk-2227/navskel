@@ -1,0 +1,5 @@
+navskel (0.1.0-1) unstable; urgency=medium
+
+  * Initial Debian package.
+
+ -- Alexander Stadnikov <59662457+kk-2227@users.noreply.github.com>  Tue, 29 Dec 2026 03:17:06 +0000

@@ -1,0 +1,32 @@
+Source: navskel
+Section: x11
+Priority: optional
+Maintainer: Alexander Stadnikov <59662457+kk-2227@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13),
+ dh-python,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-setuptools,
+ gettext,
+ desktop-file-utils
+Standards-Version: 4.7.2
+Homepage: https://github.com/kk-2227/navskel
+Rules-Requires-Root: no
+
+Package: navskel
+Architecture: all
+Depends: ${misc:Depends},
+ ${python3:Depends},
+ python3 (>= 3.13),
+ python3-gi,
+ python3-gi-cairo,
+ python3-cairo,
+ gir1.2-gtk-4.0,
+ gir1.2-vte-3.91,
+ openssh-client,
+ python3-paramiko (>= 3.5.1),
+ python3-cryptography,
+ python3-packaging
+Description: SSH server catalog and SFTP manager for GTK4
+ Navskel is a desktop SSH/SFTP manager for Linux using GTK4, VTE and OpenSSH
+ terminals with a Paramiko SFTP panel, SSH tunnels and ProxyJump support.

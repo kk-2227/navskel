@@ -1,0 +1,21 @@
+FROM docker.io/library/debian:13@sha256:44d3090379a2b9c3035efbb6c4176fcd8f10c4ee8cb929b545126f6dc320b02f
+
+LABEL org.opencontainers.image.title="Navskel Debian 13 build environment" \
+      org.opencontainers.image.source="https://github.com/kk-2227/navskel"
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        desktop-file-utils \
+        debhelper \
+        dh-python \
+        dpkg-dev \
+        gettext \
+        lintian \
+        pybuild-plugin-pyproject \
+        python3-all \
+        python3-setuptools \
+    && rm -rf /var/lib/apt/lists/*

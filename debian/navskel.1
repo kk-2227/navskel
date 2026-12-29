@@ -1,0 +1,46 @@
+.TH NAVSKEL 1 "December 2026" "Navskel 0.1.0" "User Commands"
+.SH NAME
+navskel \- GTK4 SSH server catalog and SFTP manager
+.SH SYNOPSIS
+.B navskel
+.RI [ OPTION ...]
+.SH DESCRIPTION
+.B Navskel
+is a desktop SSH/SFTP manager for Linux combining a server catalog, VTE
+terminal tabs using OpenSSH and a two-panel SFTP interface using Paramiko.
+.PP
+The graphical interface uses the GTK application ID
+.BR io.github.kk_2227.Navskel .
+.SH OPTIONS
+.TP
+.B \-\-debug
+Enable DEBUG-level file logging for this run without changing saved settings.
+.TP
+.BI \-\-log-level " LEVEL"
+Temporarily set the file log level to DEBUG, INFO, WARNING, ERROR or CRITICAL.
+.SH ENVIRONMENT
+.TP
+.B NAVSKEL_LANG
+Set to
+.B ru
+to use the Russian interface for this run; any other value selects English.
+If unset, the language saved in the user settings applies.
+.TP
+.B NAVSKEL_LOG_LEVEL
+Temporarily set the logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL).
+.SH FILES
+.TP
+.I $XDG_DATA_HOME/navskel/navskel.db
+User catalog and settings database (default ~/.local/share/navskel/navskel.db).
+.TP
+.I $XDG_CONFIG_HOME/navskel/logging.conf
+Logging rotation configuration.
+.TP
+.I $XDG_STATE_HOME/navskel/navskel.log
+Log file, only written when file logging is enabled.
+.SH AUTHOR
+Alexander Stadnikov
+.SH COPYRIGHT
+Copyright \(co 2026 Alexander Stadnikov. Licensed under the MIT License.
+.SH SEE ALSO
+.BR ssh (1)
