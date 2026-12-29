@@ -13,15 +13,16 @@ Navskel — менеджер SSH-подключений для Linux. В одн�
 
 Нажмите на снимок, чтобы увеличить его. Серверы, вывод терминала и файлы вымышлены.
 
-## Установка 0.1.0
+## Установка 0.1.1
 
 Скачайте из [раздела Releases](https://github.com/kk-2227/navskel/releases) пакет для своего дистрибутива и файл `SHA256SUMS`. Пакеты не подписаны. В каталоге загрузки выполните `sha256sum --ignore-missing -c SHA256SUMS` и проверьте, что напротив вашего файла стоит **OK**.
 
 | Система | Установка |
 |---|---|
-| Debian 13 | `sudo apt install ./navskel_0.1.0-1_all.deb` |
-| Fedora 45 | `sudo dnf install ./navskel-0.1.0-1.fc45.noarch.rpm` |
+| Debian 13 | `sudo apt install ./navskel_0.1.1-1_all.deb` |
+| Fedora 45 | `sudo dnf install ./navskel-0.1.1-1.fc45.noarch.rpm` |
 | ALT Linux Regular | Скачайте RPM для ALT и раскройте инструкцию ниже. |
+| Другие дистрибутивы (x86_64) | `flatpak install --user ./navskel-0.1.1-x86_64.flatpak` |
 
 <details>
 <summary>ALT Linux Regular (x86_64) · локальный репозиторий apt-rpm</summary>
@@ -31,7 +32,7 @@ Navskel — менеджер SSH-подключений для Linux. В одн�
 ```bash
 sudo apt-get install apt-repo-tools
 install -d -m 755 ~/navskel-rpm-repo/x86_64/{RPMS.local,base}
-cp navskel-0.1.0-alt1.noarch.rpm ~/navskel-rpm-repo/x86_64/RPMS.local/
+cp navskel-0.1.1-alt1.noarch.rpm ~/navskel-rpm-repo/x86_64/RPMS.local/
 genbasedir --topdir="$HOME/navskel-rpm-repo" --no-oldhashfile --bz2only x86_64 local
 echo "rpm-dir file://$HOME/navskel-rpm-repo x86_64 local" | sudo tee /etc/apt/sources.list.d/zz-navskel-local.list
 sudo apt-get update
@@ -42,7 +43,19 @@ sudo apt-get -s install navskel
 
 </details>
 
-Запустите **Navskel** из меню приложений или командой `navskel`.
+<details>
+<summary>Flatpak · данные, папки и обновления</summary>
+
+- При первой установке с Flathub загрузится среда GNOME 51.
+- Данные хранятся отдельно от DEB и RPM, в `~/.var/app/io.github.kk_2227.Navskel/`. Каталог можно перенести через **«Импорт / экспорт»**.
+- Перед запуском Flatpak закройте Navskel, установленный из DEB или RPM: у них общий идентификатор приложения.
+- Приложению доступен весь домашний каталог. Для других локальных папок выполните `flatpak override --user --filesystem=/путь io.github.kk_2227.Navskel`.
+- Системные настройки SSH из `/etc/ssh` не применяются.
+- На Flathub приложения пока нет. Новые версии устанавливайте из файла выпуска.
+
+</details>
+
+Запустите **Navskel** из меню приложений или командой `navskel` (Flatpak: `flatpak run io.github.kk_2227.Navskel`).
 
 ## Первое подключение
 
@@ -81,6 +94,8 @@ SSH и SFTP пройдут через выбранные узлы по поря�
 
 ## Импорт и настройки
 
+Встроенный терминал не читает `~/.ssh/config`. Импортируйте нужные серверы или укажите адрес, пользователя и ключ в сохранённом подключении.
+
 Через **«Импорт / экспорт»** можно выбрать конкретные записи из `~/.ssh/config`. Перед сохранением проверьте список серверов и шлюзов. Поддерживаются явные имена `Host`, а также `HostName`, `User`, `Port`, `IdentityFile` и `ProxyJump`. Шаблоны, условные блоки, подключаемые файлы и команды не обрабатываются. Без `IdentityFile` по умолчанию выбран пароль. Для переноса путей к ключам поставьте соответствующий флажок. Если путь определить нельзя, укажите его вручную после импорта.
 
 Для переноса каталога между компьютерами используйте JSON. Перед заменой проверьте совпадения. Экспорт может содержать адреса и пути, поэтому храните его в закрытом месте. Автозапуск туннелей и привязку к внешним адресам после импорта нужно разрешить на новом компьютере.
@@ -99,6 +114,9 @@ SSH и SFTP пройдут через выбранные узлы по поря�
 | Debian | `./tools/build-deb.sh` | `dist/debian/` |
 | Fedora | `./tools/build-fedora-rpm.sh` | `dist/fedora/` |
 | ALT | `./tools/build-alt-rpm.sh` | `dist/alt/` |
+| Flatpak | `./tools/build-flatpak.sh` | `dist/flatpak/` |
+
+Для сборки Flatpak нужны `flatpak-builder`, GNOME Platform и Sdk 51. В пакет попадает закоммиченное состояние репозитория. Автоматические и регрессионные тесты хранятся и выполняются в отдельном репозитории разработки.
 
 ## Обратная связь и лицензия
 

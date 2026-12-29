@@ -1,7 +1,9 @@
+import glob
 import logging
 import os
 import sqlite3
 import stat
+import threading
 import time
 from collections.abc import Callable
 from contextlib import contextmanager
@@ -34,6 +36,7 @@ SCHEMA_VERSION = 7
 BUSY_TIMEOUT_MS = 5000
 
 _LOG = logging.getLogger(__name__)
+_PROTECT_LOCK = threading.Lock()
 
 _AUTH_METHOD_VALUES = tuple(m.value for m in AuthMethod)
 
@@ -85,6 +88,47 @@ def default_database_path() -> Path:
     if not data_home:
         data_home = os.path.join(os.path.expanduser("~"), ".local", "share")
     return Path(data_home) / APP_DIR_NAME / DB_FILE_NAME
+
+
+def _tighten_mode(path: Path, mode: int, expected_type: Callable[[int], bool]) -> None:
+    try:
+        # Closing an O_PATH descriptor keeps this process's SQLite POSIX locks; a regular one drops them.
+        fd = os.open(path, os.O_PATH | os.O_NOFOLLOW | os.O_CLOEXEC)
+    except FileNotFoundError:
+        return
+    except OSError as exc:
+        _LOG.warning("Private permissions not applied errno=%s", exc.errno)
+        return
+    try:
+        info = os.fstat(fd)
+        current = stat.S_IMODE(info.st_mode)
+        if expected_type(info.st_mode) and info.st_uid == os.geteuid() \
+                and current & ~mode:
+            os.chmod(f"/proc/self/fd/{fd}", current & mode)
+    except OSError as exc:
+        _LOG.warning("Private permissions not applied errno=%s", exc.errno)
+    finally:
+        os.close(fd)
+
+
+def _protect_database_files(path: Path, *, create: bool) -> None:
+    real = path.resolve()
+    # Serialized so a creating descriptor is never closed while another thread already holds SQLite locks.
+    with _PROTECT_LOCK:
+        if real.parent == default_database_path().parent.resolve():
+            _tighten_mode(real.parent, 0o700, stat.S_ISDIR)
+        if create:
+            try:
+                os.close(os.open(real, os.O_RDWR | os.O_CREAT | os.O_EXCL
+                                 | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600))
+            except OSError:
+                # SQLite reports an unusable path itself.
+                pass
+        for suffix in ("", "-wal", "-shm", "-journal"):
+            _tighten_mode(Path(f"{real}{suffix}"), 0o600, stat.S_ISREG)
+        for pattern in (".v*.bak*", ".import-*.bak"):
+            for backup in real.parent.glob(glob.escape(real.name) + pattern):
+                _tighten_mode(backup, 0o600, stat.S_ISREG)
 
 
 def _create_schema_v1(conn: sqlite3.Connection) -> None:
@@ -512,9 +556,11 @@ class Storage:
             existed = path.exists()
             if initialize:
                 if not existed:
-                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                _protect_database_files(path, create=not existed)
                 conn = sqlite3.connect(path, timeout=timeout_s)
             else:
+                _protect_database_files(path, create=False)
                 conn = sqlite3.connect(path.absolute().as_uri() + "?mode=rw",
                                        uri=True, timeout=timeout_s)
             conn.execute(f"PRAGMA busy_timeout = {int(busy_timeout_ms)}")

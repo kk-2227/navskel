@@ -12,7 +12,7 @@ done
 dpkg-query -W -f='${Package} ${Version}\n' | sort > /logs/dpkg-before.txt
 
 apt-get update > /logs/apt-update.log 2>&1 || { cat /logs/apt-update.log >&2; exit 1; }
-apt-get install -y /pkg/navskel_0.1.0-1_all.deb > /logs/apt-install.log 2>&1 || {
+apt-get install -y /pkg/navskel_0.1.1-1_all.deb > /logs/apt-install.log 2>&1 || {
     tail -100 /logs/apt-install.log >&2
     exit 1
 }
@@ -81,7 +81,7 @@ cmp /logs/user-files-before-remove.txt /logs/user-files-after-remove.txt
 cmp /logs/user-tree-before-remove.txt /logs/user-tree-after-remove.txt
 echo "USER_DATA_PRESERVED_AFTER_REMOVE=OK" > /logs/removal-verification.txt
 
-apt-get install -y /pkg/navskel_0.1.0-1_all.deb > /logs/apt-reinstall.log 2>&1 || {
+apt-get install -y /pkg/navskel_0.1.1-1_all.deb > /logs/apt-reinstall.log 2>&1 || {
     tail -80 /logs/apt-reinstall.log >&2
     exit 1
 }

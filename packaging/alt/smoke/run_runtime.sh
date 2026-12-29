@@ -80,8 +80,8 @@ grep -hE '^(Origin|Label|Suite|Date|Codename|Version):' "$ROOTFS"/var/lib/apt/li
 (cd "$ROOTFS/var/lib/apt/lists" && sha256sum *pkglist* 2>/dev/null) > "$LOG_DIR/chroot-pkglist-sha256.txt" || true
 in_chroot rpm -qa --qf '%{NAME}\n' | sort -u > "$LOG_DIR/names-before.txt"
 
-CAND_EVR="$(rpm -qp --qf '%{VERSION}-%{RELEASE}' "$STAGE_DIR"/pkgs/navskel-0.1.0-alt1.noarch.rpm)"
-OLD_EVR="$(rpm -qp --qf '%{VERSION}-%{RELEASE}' "$STAGE_DIR"/pkgs/navskel-0.1.0-alt0.test1.noarch.rpm)"
+CAND_EVR="$(rpm -qp --qf '%{VERSION}-%{RELEASE}' "$STAGE_DIR"/pkgs/navskel-0.1.1-alt1.noarch.rpm)"
+OLD_EVR="$(rpm -qp --qf '%{VERSION}-%{RELEASE}' "$STAGE_DIR"/pkgs/navskel-0.1.1-alt0.test1.noarch.rpm)"
 printf '%s\n' "$CAND_EVR" > "$LOG_DIR/candidate-evr.txt"
 printf '%s\n' "$OLD_EVR" > "$LOG_DIR/test-only-old-evr.txt"
 

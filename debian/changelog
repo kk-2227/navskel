@@ -1,3 +1,11 @@
+navskel (0.1.1-1) unstable; urgency=medium
+
+  * Use a private OpenSSH configuration for direct terminals.
+  * Restrict permissions of the database, its backups and directory.
+  * Keep 10000 lines of terminal history and enable SSH keepalive.
+
+ -- Alexander Stadnikov <59662457+kk-2227@users.noreply.github.com>  Tue, 29 Dec 2026 19:57:27 +0000
+
 navskel (0.1.0-1) unstable; urgency=medium
 
   * Initial Debian package.

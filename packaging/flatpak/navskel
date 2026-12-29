@@ -1,0 +1,7 @@
+#!/usr/bin/python3 -sP
+import sys
+
+sys.path.insert(0, "/app/share/navskel/src")
+from navskel.__main__ import main
+
+sys.exit(main())

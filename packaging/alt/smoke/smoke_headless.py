@@ -87,7 +87,7 @@ def main() -> None:
     for line in owners_out.splitlines():
         owner_group, mode, path = line.split(" ", 2)
         assert owner_group == "root:root", line
-        if path.endswith(".py") or path.endswith(".mo") or path.endswith(".desktop") or path.endswith(".png") or path.endswith(".svg") or path.endswith("LICENSE") or path.endswith(".1"):
+        if path.endswith(".py") or path.endswith(".mo") or path.endswith(".desktop") or path.endswith(".png") or path.endswith(".svg") or path.endswith("LICENSE") or path.endswith("/navskel.1"):
             assert mode.endswith("644"), line
     verify = subprocess.run(["rpm", "-V", "navskel"], capture_output=True, text=True)
     assert verify.returncode == 0 and not verify.stdout.strip(), (verify.stdout, verify.stderr)
@@ -252,14 +252,14 @@ def main() -> None:
 
     root_cwd_import = subprocess.run(
         ["/usr/bin/python3", "-I", "-B", "-c",
-         "import navskel, navskel.i18n; assert navskel.__version__ == '0.1.0'; assert str(navskel.i18n.LOCALE_DIR) == '/usr/share/locale'"],
+         "import navskel, navskel.i18n; assert navskel.__version__ == '0.1.1'; assert str(navskel.i18n.LOCALE_DIR) == '/usr/share/locale'"],
         cwd="/", capture_output=True, text=True, timeout=30,
         env={"HOME": "/tmp", "PATH": "/usr/bin:/bin"},
     )
     assert root_cwd_import.returncode == 0, root_cwd_import.stderr
 
     assert Path("/usr/share/man/man1/navskel.1").is_file()
-    assert Path("/usr/share/doc/navskel-0.1.0/LICENSE").is_file()
+    assert Path("/usr/share/doc/navskel-0.1.1/LICENSE").is_file()
 
     report = {
         "phase": "installed-headless",

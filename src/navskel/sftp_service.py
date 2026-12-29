@@ -108,6 +108,7 @@ from navskel.sftp_tree_download import TreeDownload
 _LOG = logging.getLogger(__name__)
 _HOST_KEY_POLL_SECONDS = 0.1
 _MAX_AUTH_ATTEMPTS = 3
+KEEPALIVE_INTERVAL_S = 15
 TRANSFER_CANCEL_GRACE = 3.0
 _UPLOAD_CHECKPOINT_GRACE = 0.5
 DEFAULT_ROUTE_DEADLINE_S = 90.0
@@ -1810,6 +1811,7 @@ class SftpService(_SftpListing, _SftpCrud, _SftpTransfers):
                 attempt, snap=snap, transport=transport)
         else:
             raise make_sftp_error(SftpErrorCode.UNSUPPORTED_AUTH)
+        transport.set_keepalive(KEEPALIVE_INTERVAL_S)
         _LOG.info("SFTP auth succeeded: generation=%d method=%s stage_index=%s",
                   attempt.generation_id, snap.auth_method.value, stage_index)
 

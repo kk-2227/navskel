@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 from navskel.i18n import _
 from navskel.models import AuthMethod, ConnectionPlan, MAX_ROUTE_HOPS
-from navskel.ssh_argv import build_route_ssh_argv
+from navskel.ssh_argv import build_route_ssh_argv, build_ssh_argv
 
 FIRST_HOP_CONNECT_TIMEOUT_S = 10
 STAGE_CONNECT_LIMIT_S = 20.0
@@ -21,6 +21,8 @@ USER_WAIT_LIMIT_S = 300.0
 WATCHDOG_INTERVAL_S = 0.15
 PROMPT_GAP_TOLERANCE_S = 2.0
 MAX_SUN_PATH_BYTES = 100
+SERVER_ALIVE_INTERVAL_S = 15
+SERVER_ALIVE_COUNT_MAX = 3
 
 # OpenSSH ignores missing Include paths, so both distro paths can be listed.
 SYSTEM_CONFIG_INCLUDES = ("/etc/ssh/ssh_config", "/etc/openssh/ssh_config")
@@ -150,6 +152,33 @@ def _endpoint_lines(snapshot, alias: str, control_path: str,
     return lines
 
 
+def _common_tail_lines(known_hosts_file: str | None) -> list[str]:
+    lines = [
+        f"    ServerAliveInterval {SERVER_ALIVE_INTERVAL_S}",
+        f"    ServerAliveCountMax {SERVER_ALIVE_COUNT_MAX}",
+    ]
+    if known_hosts_file is not None:
+        if not isinstance(known_hosts_file, str) or not known_hosts_file.startswith("/") \
+                or _has_control_chars(known_hosts_file):
+            raise ValueError("known_hosts_file must be a safe absolute path")
+        lines.append(f"    UserKnownHostsFile {quote_config_string(known_hosts_file)}")
+    lines.extend(f"Include {sys_cfg}" for sys_cfg in SYSTEM_CONFIG_INCLUDES)
+    return lines
+
+
+def compile_direct_config(*, known_hosts_file: str | None = None) -> str:
+    # The endpoint and authentication stay in argv, so system Host blocks still match the real host.
+    return "\n".join([
+        "# Managed OpenSSH direct configuration; temporary, no secrets.",
+        "Host *",
+        "    HostName %h",
+        "    IdentityAgent SSH_AUTH_SOCK",
+        "    ControlMaster no",
+        "    ControlPath none",
+        *_common_tail_lines(known_hosts_file),
+    ]) + "\n"
+
+
 def compile_route_config(plan: ConnectionPlan, *, config_path: str,
                          control_paths: tuple[str, ...],
                          known_hosts_file: str | None = None) -> str:
@@ -184,14 +213,8 @@ def compile_route_config(plan: ConnectionPlan, *, config_path: str,
         "    PermitLocalCommand no",
         "    ClearAllForwardings yes",
         "    ConnectionAttempts 1",
+        *_common_tail_lines(known_hosts_file),
     ])
-    if known_hosts_file is not None:
-        if not isinstance(known_hosts_file, str) or not known_hosts_file.startswith("/") \
-                or _has_control_chars(known_hosts_file):
-            raise ValueError("known_hosts_file must be a safe absolute path")
-        lines.append(f"    UserKnownHostsFile {quote_config_string(known_hosts_file)}")
-    for sys_cfg in SYSTEM_CONFIG_INCLUDES:
-        lines.append(f"Include {sys_cfg}")
     return "\n".join(lines) + "\n"
 
 
@@ -208,23 +231,27 @@ class ManagedRouteConfig:
     @classmethod
     def create(cls, plan: ConnectionPlan, *, runtime_dir: str | None = None,
                known_hosts_file: str | None = None) -> ManagedRouteConfig:
-        if not isinstance(plan, ConnectionPlan) or plan.is_direct:
-            raise ValueError("ManagedRouteConfig требует маршрут с хотя бы одним hop")
+        if not isinstance(plan, ConnectionPlan):
+            raise ValueError("plan: ожидается ConnectionPlan")
         base = runtime_dir if runtime_dir is not None else _runtime_base_dir()
         _validate_safe_absolute_path(base)
         work_dir = tempfile.mkdtemp(prefix="navskel-r-", dir=base)
         os.chmod(work_dir, 0o700)
         hop_count = len(plan.hops)
-        control_paths = tuple(
+        control_paths = () if plan.is_direct else tuple(
             os.path.join(work_dir, f"cm-{i}.sock") for i in range(hop_count + 1))
         config_path = os.path.join(work_dir, "ssh_config")
         try:
             for sp in control_paths:
                 _validate_safe_absolute_path(sp, max_bytes=MAX_SUN_PATH_BYTES)
-            text = compile_route_config(
-                plan, config_path=config_path, control_paths=control_paths,
-                known_hosts_file=known_hosts_file)
-            argv = build_route_ssh_argv(config_path, TARGET_ALIAS)
+            if plan.is_direct:
+                text = compile_direct_config(known_hosts_file=known_hosts_file)
+                argv = build_ssh_argv(plan.target, config_path=config_path)
+            else:
+                text = compile_route_config(
+                    plan, config_path=config_path, control_paths=control_paths,
+                    known_hosts_file=known_hosts_file)
+                argv = build_route_ssh_argv(config_path, TARGET_ALIAS)
             fd = os.open(config_path,
                          os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
                          0o600)

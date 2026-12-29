@@ -1,0 +1,109 @@
+app-id: io.github.kk_2227.Navskel
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: navskel
+# Splitting locales would drop Russian on systems with another language.
+separate-locales: false
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  - --share=network
+  - --socket=ssh-auth
+  # SFTP transfers, private keys and known_hosts.
+  - --filesystem=home
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/doc
+  - /share/gir-1.0
+  - /share/man
+  - /share/vala
+  - /lib/systemd
+  - '*.la'
+  - '*.a'
+
+modules:
+  - name: fast-float
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DFASTFLOAT_TEST=OFF
+    cleanup:
+      - '*'
+    sources:
+      - type: archive
+        url: https://github.com/fastfloat/fast_float/archive/refs/tags/v9.0.1.tar.gz
+        sha256: d17f29096a4a05562eff5f9480deac1173ba860c39c44e46e974de7536a5ae8c
+
+  - name: vte
+    buildsystem: meson
+    config-opts:
+      - --libdir=lib
+      - -Dglade=false
+      - -Dgtk3=false
+      - -Dgtk4=true
+      - -Dvapi=false
+      - -Dicu=false
+      - -Dgir=true
+      - -Ddocs=false
+    cleanup:
+      - /bin
+      - /etc
+      - /libexec
+      - /share/applications
+      - /share/xdg-terminals
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/vte/0.84/vte-0.84.3.tar.xz
+        sha256: eb3cfccf16d394956ab3f339115aa20b0c736ffbd279daf980a660deb70f985d
+
+  - name: python-dependencies
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-index --no-deps --no-compile --prefix=/app *.whl
+    cleanup:
+      - /bin
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/13/45/fa0e8d70cb25d2dae06bc238e580a84834f6ca53a4e2408cccc19a78db7b/paramiko-5.1.0-py3-none-any.whl
+        sha256: d9fe6d67a9d0bbf3eb85b051d26ab850b678c02d060f32915b944e5ca6d0d9e1
+      - type: file
+        url: https://files.pythonhosted.org/packages/5a/de/bbc12563bbf979618d17625a4e753ff7a078523e28d870d3626daa97261a/invoke-3.0.3-py3-none-any.whl
+        sha256: f11327165e5cbb89b2ad1d88d3292b5113332c43b8553b494da435d6ec6f5053
+      - type: file
+        url: https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl
+        sha256: a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e
+      - type: file
+        url: https://files.pythonhosted.org/packages/fa/c2/26ca25185c0c1c42b6fbb1ec514c6fdf139be1d791c9071fd36d88987503/cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl
+        sha256: 17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54
+      - type: file
+        url: https://files.pythonhosted.org/packages/3b/ea/63cd38fe774eb32fdbcce1891e78881d9aa76c559f1e14b3fb7cc4009aac/bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl
+        sha256: af2ca94022c194383f2ce348b865b263d9da264e410333126cb3967698f2b638
+      - type: file
+        url: https://files.pythonhosted.org/packages/c9/a8/b917096b1accc9acd878819a49d3d84875731a41eb665f6ebc826b1af99e/pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl
+        sha256: c8a231e36ec2cab018c4ad4358c386e36eede0319a0c41fed24f840b1dac59f6
+      - type: file
+        url: https://files.pythonhosted.org/packages/e9/02/4e7d553a7ac4b4238b38b3c1b80d486e9d4436f8d2acbf87a0997fe3f402/cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+        sha256: b0431303acaea1089ad4b3e9ce4e6518193def1118d4073ca848635ee4ea2e96
+
+  - name: navskel
+    buildsystem: simple
+    build-commands:
+      # Same layout as a checkout, so the application finds its own translations.
+      - install -d /app/share/navskel/src /app/share/navskel/locale/ru/LC_MESSAGES
+      - cp -r src/navskel /app/share/navskel/src/
+      - msgfmt --check --check-format -o /app/share/navskel/locale/ru/LC_MESSAGES/navskel.mo locale/ru/LC_MESSAGES/ru.po
+      - python3 -m compileall -q --invalidation-mode unchecked-hash -s /app -p /app /app/share/navskel/src
+      - install -Dm755 packaging/flatpak/navskel /app/bin/navskel
+      - install -Dm644 data/io.github.kk_2227.Navskel.desktop -t /app/share/applications
+      - install -Dm644 packaging/flatpak/io.github.kk_2227.Navskel.metainfo.xml -t /app/share/metainfo
+      - install -d /app/share/icons
+      - cp -r data/icons/hicolor /app/share/icons/
+      - install -Dm644 LICENSE -t /app/share/licenses/io.github.kk_2227.Navskel
+    sources:
+      - type: dir
+        path: ../../dist/flatpak/source

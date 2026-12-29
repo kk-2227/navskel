@@ -71,7 +71,7 @@ def check():
             about = next((w for w in app.get_windows() if isinstance(w, Gtk.AboutDialog)), None)
             assert about is not None, "About dialog did not open"
             assert about.get_property("program-name") == "Navskel"
-            assert about.get_property("version") == "0.1.0"
+            assert about.get_property("version") == "0.1.1"
             assert "Alexander Stadnikov" in about.get_property("authors")
             assert about.get_property("copyright") == "Copyright © 2026 Alexander Stadnikov"
             assert about.get_property("website") == "https://github.com/kk-2227/navskel"
@@ -79,7 +79,7 @@ def check():
             assert about.get_property("logo-icon-name") == expected["app_id"]
             about.destroy()
             result["about"] = {
-                "version": "0.1.0",
+                "version": "0.1.1",
                 "author": "Alexander Stadnikov",
                 "copyright": "Copyright © 2026 Alexander Stadnikov",
                 "website": "https://github.com/kk-2227/navskel",
@@ -87,7 +87,7 @@ def check():
                 "logo_icon_name": expected["app_id"],
             }
             info_en = collect_system_information(display, "Debian GNU/Linux 13", "3.5.1")
-            assert info_en.clipboard_text().startswith("Navskel 0.1.0\n")
+            assert info_en.clipboard_text().startswith("Navskel 0.1.1\n")
             assert "OS:" in info_en.clipboard_text() and "Architecture:" in info_en.clipboard_text()
         else:
             assert app._ui_settings.language == "ru"
@@ -104,7 +104,7 @@ def check():
             info_ru = collect_system_information(display, "Debian GNU/Linux 13", "3.5.1")
             labels = [label for label, _ in info_ru.rows()]
             assert "ОС" in labels and "Архитектура" in labels, labels
-            assert info_ru.clipboard_text().startswith("Navskel 0.1.0\n")
+            assert info_ru.clipboard_text().startswith("Navskel 0.1.1\n")
             assert "ОС: " in info_ru.clipboard_text() and "Архитектура: " in info_ru.clipboard_text()
             result["system_info_labels"] = labels
             result["catalog_servers_in_db"] = names

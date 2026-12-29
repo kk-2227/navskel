@@ -13,15 +13,16 @@ Navskel is a desktop SSH connection manager for Linux. Keep a server list, open 
 
 Click to enlarge. Hosts, terminal output and files are examples.
 
-## Install 0.1.0
+## Install 0.1.1
 
 Download the package for your distribution and `SHA256SUMS` from [Releases](https://github.com/kk-2227/navskel/releases). The packages are unsigned. From the download directory, run `sha256sum --ignore-missing -c SHA256SUMS` and check for **OK** next to your file.
 
 | System | Installation |
 |---|---|
-| Debian 13 | `sudo apt install ./navskel_0.1.0-1_all.deb` |
-| Fedora 45 | `sudo dnf install ./navskel-0.1.0-1.fc45.noarch.rpm` |
+| Debian 13 | `sudo apt install ./navskel_0.1.1-1_all.deb` |
+| Fedora 45 | `sudo dnf install ./navskel-0.1.1-1.fc45.noarch.rpm` |
 | ALT Linux Regular | Use the ALT RPM and the steps below. |
+| Other distributions (x86_64) | `flatpak install --user ./navskel-0.1.1-x86_64.flatpak` |
 
 <details>
 <summary>ALT Linux Regular (x86_64) · local apt-rpm repository</summary>
@@ -31,7 +32,7 @@ Use a dedicated directory and a fresh source file. Review the simulated transact
 ```bash
 sudo apt-get install apt-repo-tools
 install -d -m 755 ~/navskel-rpm-repo/x86_64/{RPMS.local,base}
-cp navskel-0.1.0-alt1.noarch.rpm ~/navskel-rpm-repo/x86_64/RPMS.local/
+cp navskel-0.1.1-alt1.noarch.rpm ~/navskel-rpm-repo/x86_64/RPMS.local/
 genbasedir --topdir="$HOME/navskel-rpm-repo" --no-oldhashfile --bz2only x86_64 local
 echo "rpm-dir file://$HOME/navskel-rpm-repo x86_64 local" | sudo tee /etc/apt/sources.list.d/zz-navskel-local.list
 sudo apt-get update
@@ -42,7 +43,19 @@ If the plan looks right, run `sudo apt-get install navskel`. To remove the tempo
 
 </details>
 
-Launch **Navskel** from the applications menu or run `navskel`.
+<details>
+<summary>Flatpak · data, folders and updates</summary>
+
+- The GNOME 51 runtime is downloaded from Flathub on first install.
+- Data is separate from the native packages, in `~/.var/app/io.github.kk_2227.Navskel/`. Move the catalog with **Import/export**.
+- Close a native copy of Navskel before starting the Flatpak, because both use the same application ID.
+- The app can access your whole home directory. For other local folders run `flatpak override --user --filesystem=/path io.github.kk_2227.Navskel`.
+- SSH settings in the host's `/etc/ssh` do not apply.
+- Navskel is not on Flathub yet. Install new versions from the release file.
+
+</details>
+
+Launch **Navskel** from the applications menu or run `navskel` (Flatpak: `flatpak run io.github.kk_2227.Navskel`).
 
 ## Connect to a server
 
@@ -79,6 +92,8 @@ Use built-in SFTP with servers you manage and trust. A malformed server response
 
 ## Import and settings
 
+The built-in terminal does not read `~/.ssh/config`. Import the hosts you need, or set the address, user and key in the saved connection.
+
 **Import/export** can read explicit host aliases from `~/.ssh/config`. Review the selected hosts and gateways. Supported fields include `HostName`, `User`, `Port`, `IdentityFile` and `ProxyJump`. Patterns, conditional blocks, includes and commands are not evaluated. Without an explicit identity file the import defaults to password. Key paths require opt-in. Configure ambiguous or missing paths locally.
 
 Use JSON to move the catalog between machines. Review conflicts before replacement. Treat exports as private because they can reveal hosts and paths. Imported tunnels require local approval for autostart and external bindings.
@@ -97,6 +112,9 @@ Run the matching script from the repository root. Debian and Fedora builds use B
 | Debian | `./tools/build-deb.sh` | `dist/debian/` |
 | Fedora | `./tools/build-fedora-rpm.sh` | `dist/fedora/` |
 | ALT | `./tools/build-alt-rpm.sh` | `dist/alt/` |
+| Flatpak | `./tools/build-flatpak.sh` | `dist/flatpak/` |
+
+The Flatpak build needs `flatpak-builder` with GNOME Platform and Sdk 51, and packs the committed tree. Automated and regression tests are kept and run in a separate development repository.
 
 ## Feedback and license
 

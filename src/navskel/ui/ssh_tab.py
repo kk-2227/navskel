@@ -52,6 +52,7 @@ STATUS_ROUTE_INVALID = _(
 RECONNECT_SEPARATOR = _("\r\n—— New SSH attempt ——\r\n")
 
 KILL_GRACE_MS = 300
+TERMINAL_SCROLLBACK_LINES = 10_000
 SFTP_WINDOW_CLOSE_TIMEOUT_MS = 5000
 
 _AUTH_LABELS = {
@@ -752,6 +753,7 @@ class SshTab:
 
         self.terminal = Vte.Terminal(hexpand=True, vexpand=True)
         self.terminal.set_name(f"ssh-terminal-{self.session_id}")
+        self.terminal.set_scrollback_lines(TERMINAL_SCROLLBACK_LINES)
         self.terminal.connect("child-exited", self._on_child_exited)
         from navskel.ui.terminal_usability import (
             TerminalUsabilityController)
@@ -883,38 +885,35 @@ class SshTab:
         attempt_id = self._attempt_id
         self._update_reconnect_button()
         self._publish_status(STATUS_STARTING)
-        if not self.route_plan.is_direct \
-                and self._argv_factory is build_ssh_argv:
+        if self._argv_factory is build_ssh_argv:
             self._auth_preflight_thread = threading.Thread(
                 target=self._route_prepare_worker, args=(attempt_id,),
                 daemon=True, name="ssh-route-prepare")
             self._auth_preflight_thread.start()
             return
-        if self.snapshot.auth_method is AuthMethod.PASSWORD \
-                or self._argv_factory is not build_ssh_argv:
-            self._spawn_attempt(attempt_id)
-            return
-        self._auth_preflight_thread = threading.Thread(
-            target=self._auth_preflight_worker, args=(attempt_id,), daemon=True,
-            name="ssh-auth-preflight")
-        self._auth_preflight_thread.start()
+        self._spawn_attempt(attempt_id)
 
     def _route_prepare_worker(self, attempt_id) -> None:
         from gi.repository import GLib
 
         managed = None
-        issue = None
+        hint = None
         error = None
         try:
-            issue = check_route_auth_availability(self.route_plan)
-            if issue is None:
+            if self.route_plan.is_direct:
+                hint = check_auth_availability(self.snapshot)
+            else:
+                issue = check_route_auth_availability(self.route_plan)
+                hint = None if issue is None \
+                    else format_preflight_issue_status(issue, self.route_plan)
+            if hint is None:
                 managed = ManagedRouteConfig.create(
                     self.route_plan, known_hosts_file=self._known_hosts_file)
         except Exception as exc:
             error = exc
-        GLib.idle_add(self._finish_route_prepare, attempt_id, managed, issue, error)
+        GLib.idle_add(self._finish_route_prepare, attempt_id, managed, hint, error)
 
-    def _finish_route_prepare(self, attempt_id, managed, issue, error) -> bool:
+    def _finish_route_prepare(self, attempt_id, managed, hint, error) -> bool:
         if attempt_id != self._attempt_id or self._page_removed:
             if managed is not None:
                 managed.cleanup()
@@ -929,18 +928,20 @@ class SshTab:
             self._cancel_kill_timer()
             if self._route_cancel_only:
                 self._publish_status(STATUS_ROUTE_CANCELLED)
+            elif self.route_plan.is_direct:
+                self._publish_status(hint or STATUS_EXITED)
             self._route_stop_status = None
             self._route_cancel_only = False
             self._update_reconnect_button()
             if self._tab_stopping:
                 self._finish_tab_stop()
             return False
-        if issue is not None:
+        if hint is not None:
             self.state = STATE_EXITED
             self._route_connecting = False
             self.pid = None
             self._cancel_kill_timer()
-            self._publish_status(format_preflight_issue_status(issue, self.route_plan))
+            self._publish_status(hint)
             self._update_reconnect_button()
             if self._tab_stopping:
                 self._finish_tab_stop()
@@ -954,7 +955,9 @@ class SshTab:
             self._route_connecting = False
             self.pid = None
             self._cancel_kill_timer()
-            self._publish_status(STATUS_ROUTE_INVALID)
+            self._publish_status(
+                STATUS_SPAWN_FAILED if self.route_plan.is_direct
+                else STATUS_ROUTE_INVALID)
             self._update_reconnect_button()
             if self._tab_stopping:
                 self._finish_tab_stop()
@@ -963,46 +966,13 @@ class SshTab:
         self._spawn_attempt(attempt_id)
         return False
 
-    def _auth_preflight_worker(self, attempt_id) -> None:
-        from gi.repository import GLib
-
-        hint, error = None, None
-        try:
-            hint = check_auth_availability(self.snapshot)
-        except Exception as exc:
-            error = exc
-        GLib.idle_add(self._finish_auth_preflight, attempt_id, hint, error)
-
-    def _finish_auth_preflight(self, attempt_id, hint, error) -> bool:
-        if attempt_id != self._attempt_id or self._page_removed:
-            return False
-        if error is not None:
-            log_failure("проверка доступности аутентификации SSH", error)
-            self._spawn_failed(attempt_id)
-            return False
-        if hint is not None:
-            closing = self.state == STATE_CLOSING
-            self.state = STATE_EXITED
-            self.pid = None
-            self._cancel_kill_timer()
-            self._publish_status(hint)
-            self._update_reconnect_button()
-            if closing:
-                self._finish_tab_stop()
-            return False
-        if self.state == STATE_CLOSING or self._window_closing:
-            self._on_child_exited_for_attempt(attempt_id, None, None)
-            return False
-        if self.state == STATE_STARTING:
-            self._spawn_attempt(attempt_id)
-        return False
-
     def _spawn_attempt(self, attempt_id) -> None:
         try:
             managed = self._route_files.get(attempt_id)
             if managed is not None and self._argv_factory is build_ssh_argv:
                 argv = managed.argv
-                envv = build_route_environment(self.route_plan)
+                envv = self._env_factory(self.snapshot) if self.route_plan.is_direct \
+                    else build_route_environment(self.route_plan)
             else:
                 argv = self._argv_factory(self.snapshot)
                 envv = self._env_factory(self.snapshot)
@@ -1085,7 +1055,8 @@ class SshTab:
         self._update_reconnect_button()
         self._publish_status(STATUS_RUNNING)
         managed = self._route_files.get(attempt_id)
-        if managed is not None and attempt_id not in self._route_watchdogs:
+        if managed is not None and not self.route_plan.is_direct \
+                and attempt_id not in self._route_watchdogs:
             watchdog = RouteWatchdog(
                 managed, pid, budgets=self._route_budgets,
                 on_timeout=lambda event, _ref=weakref.ref(self), _aid=attempt_id:
@@ -1359,7 +1330,8 @@ class SshTab:
         cancel_only = self._route_cancel_only and not self._tab_stopping \
             and not self._window_closing
         wd = self._route_watchdogs.get(attempt_id)
-        had_route = attempt_id in self._route_files or wd is not None
+        had_route = not self.route_plan.is_direct \
+            and (attempt_id in self._route_files or wd is not None)
         established = bool(wd is not None and wd.established)
         self._stop_route_watchdog(attempt_id)
         self._cleanup_route_files(attempt_id)

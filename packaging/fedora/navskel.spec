@@ -1,5 +1,5 @@
 Name:           navskel
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        SSH server catalog and SFTP manager for GTK4
 License:        MIT
@@ -69,5 +69,10 @@ msgfmt --check --check-format --output-file=/dev/null locale/ru/LC_MESSAGES/ru.p
 %lang(ru) %{_datadir}/locale/ru/LC_MESSAGES/navskel.mo
 
 %changelog
+* Tue Dec 29 2026 Alexander Stadnikov - 0.1.1-1.fc45
+- Use a private OpenSSH configuration for direct terminals.
+- Restrict permissions of the database, its backups and directory.
+- Keep 10000 lines of terminal history and enable SSH keepalive.
+
 * Tue Dec 29 2026 Alexander Stadnikov - 0.1.0-1.fc45
 - Initial Fedora 45 package.

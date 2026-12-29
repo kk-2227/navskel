@@ -3,7 +3,7 @@
 %define _compress_method none
 
 Name:           navskel
-Version:        0.1.0
+Version:        0.1.1
 Release:        alt1
 Summary:        SSH server catalog and SFTP manager for GTK4
 Group:          Networking/Remote access
@@ -69,5 +69,10 @@ PYTHONPATH=%{buildroot}%{python3_sitelibdir_noarch} \
 %{_mandir}/man1/navskel.1*
 
 %changelog
+* Tue Dec 29 2026 Alexander Stadnikov <59662457+kk-2227@users.noreply.github.com> 0.1.1-alt1
+- Use a private OpenSSH configuration for direct terminals.
+- Restrict permissions of the database, its backups and directory.
+- Keep 10000 lines of terminal history and enable SSH keepalive.
+
 * Tue Dec 29 2026 Alexander Stadnikov <59662457+kk-2227@users.noreply.github.com> 0.1.0-alt1
 - Initial ALT Linux Regular package.
