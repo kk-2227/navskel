@@ -3,7 +3,7 @@
 %define _compress_method none
 
 Name:           navskel
-Version:        0.1.1
+Version:        0.2.0
 Release:        alt1
 Summary:        SSH server catalog and SFTP manager for GTK4
 Group:          Networking/Remote access
@@ -69,6 +69,11 @@ PYTHONPATH=%{buildroot}%{python3_sitelibdir_noarch} \
 %{_mandir}/man1/navskel.1*
 
 %changelog
+* Wed Dec 30 2026 Alexander Stadnikov <59662457+kk-2227@users.noreply.github.com> 0.2.0-alt1
+- Split a terminal tab into independent SSH panes.
+- Search terminal history and switch tabs with the keyboard.
+- Keep permissions of a data directory reached through a symbolic link.
+
 * Tue Dec 29 2026 Alexander Stadnikov <59662457+kk-2227@users.noreply.github.com> 0.1.1-alt1
 - Use a private OpenSSH configuration for direct terminals.
 - Restrict permissions of the database, its backups and directory.

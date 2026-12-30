@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "navskel"
-version = "0.1.1"
+version = "0.2.0"
 description = "Личный Linux SSH/SFTP-менеджер (GTK4 + VTE + OpenSSH + Paramiko)"
 authors = [{name = "Alexander Stadnikov"}]
 license = {file = "LICENSE"}

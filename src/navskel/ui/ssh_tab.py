@@ -105,14 +105,14 @@ def format_child_exit_status(status) -> str:
     return _("SSH process exited (code %(code)s)") % {"code": code}
 
 
-def _confirm_active_process(parent, callback):
+def _confirm_active_process(parent, callback, message=None):
     import gi
 
     gi.require_version("Gtk", "4.0")
     from gi.repository import Gio, Gtk
 
     dialog = Gtk.AlertDialog(
-        message=_("Close the tab and terminate the SSH process?"))
+        message=message or _("Close the tab and terminate the SSH process?"))
     dialog.set_buttons([_("Close"), _("Cancel")])
     dialog.set_cancel_button(1)
     dialog.set_default_button(1)
@@ -138,14 +138,15 @@ def _confirm_active_process(parent, callback):
     return cancellable
 
 
-def _confirm_active_transfer(parent, callback, *, window=False):
+def _confirm_active_transfer(parent, callback, *, window=False, message=None):
     import gi
 
     gi.require_version("Gtk", "4.0")
     from gi.repository import Gio, Gtk
 
-    message = (_("Close the application and cancel its file transfers?")
-               if window else _("Close the tab and cancel its file transfers?"))
+    if message is None:
+        message = (_("Close the application and cancel its file transfers?")
+                   if window else _("Close the tab and cancel its file transfers?"))
     dialog = Gtk.AlertDialog(message=message)
     dialog.set_buttons([_("Continue working"), _("Cancel transfers and close")])
     dialog.set_cancel_button(0)
@@ -336,9 +337,16 @@ class SshTab:
         self.session_id = uuid4().hex
         self.terminal = None
         self.page = None
+        self.pane = None
+        self.group = None
+        self.split_from = None
+        self.split_handler = None
+        self.pane_shortcuts = None
+        self._pane_header = None
         self.clipboard_controller = None
         self.terminal_usability = None
         self.terminal_zoom = None
+        self.terminal_search = None
         self.reconnect_button = None
         self.cancel_button = None
         self.color_marker = None
@@ -507,7 +515,7 @@ class SshTab:
 
     def _selected_sftp_panel(self):
         if self._sftp_panel() is None \
-                or self.notebook.get_current_page() != self.notebook.page_num(self.page):
+                or self.group.active is not self or not self.group.is_current():
             return None
         return self.notebook.sftp_panel
 
@@ -690,6 +698,8 @@ class SshTab:
             panel.update_service_state(self.sftp, self.sftp_tab_state)
 
     def _publish_status(self, text) -> None:
+        if self._pane_header is not None:
+            self._pane_header.status.set_text(text)
         try:
             self._on_status(text)
         except Exception:
@@ -739,18 +749,6 @@ class SshTab:
         gi.require_version("Vte", "3.91")
         from gi.repository import Gtk, Vte
 
-        self.page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        self.page.set_name(f"ssh-page-{self.session_id}")
-        self.page.add_css_class("ssh-terminal-page")
-
-        info = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        info.set_name(f"ssh-info-{self.session_id}")
-        if self.snapshot.environment:
-            info.append(Gtk.Label(label=self.snapshot.environment, xalign=0))
-        info.append(Gtk.Label(label=format_connection_label(self.snapshot),
-                              xalign=0))
-        self.page.append(info)
-
         self.terminal = Vte.Terminal(hexpand=True, vexpand=True)
         self.terminal.set_name(f"ssh-terminal-{self.session_id}")
         self.terminal.set_scrollback_lines(TERMINAL_SCROLLBACK_LINES)
@@ -761,35 +759,43 @@ class SshTab:
             self.terminal, self)
         from navskel.ui.terminal_zoom import TerminalZoomController
         self.terminal_zoom = TerminalZoomController(self.terminal)
+        from navskel.ui.terminal_search import TerminalSearch
+        self.terminal_search = TerminalSearch(self.terminal)
         self.clipboard_controller = _install_clipboard_shortcuts(
             self.terminal, self.terminal_usability.paste)
-        self.page.append(self.terminal)
+        from navskel.ui.terminal_panes import (
+            PaneGroup, PaneHeader, build_pane, install_pane_shortcuts)
+        self.pane_shortcuts = install_pane_shortcuts(self.terminal, self)
 
-        tab = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        tab.append(Gtk.Label(label=self.snapshot.name))
-        self.color_marker = self._build_color_marker()
-        if self.color_marker is not None:
-            tab.append(self.color_marker)
         self.reconnect_button = Gtk.Button(label=_("Reconnect"))
         self.reconnect_button.set_name(f"ssh-reconnect-{self.session_id}")
         self.reconnect_button.connect(
             "clicked", lambda _button: self.reconnect())
-        tab.append(self.reconnect_button)
         self.cancel_button = Gtk.Button(label=_("Cancel"))
         self.cancel_button.set_name(f"ssh-cancel-{self.session_id}")
         self.cancel_button.connect(
             "clicked", lambda _button: self.cancel_connect())
-        self.cancel_button.set_visible(False)
-        self.cancel_button.set_sensitive(False)
-        tab.append(self.cancel_button)
-        close = Gtk.Button(label="✕")
-        close.set_name(f"ssh-close-{self.session_id}")
-        close.connect("clicked", lambda _button: self.request_close())
-        tab.append(close)
+        self._pane_header = PaneHeader(self)
+        self.pane = build_pane(self, self._pane_header)
         self._update_reconnect_button()
 
-        self.notebook.append_page(self.page, tab)
-        self.notebook.set_current_page(self.notebook.get_n_pages() - 1)
+        if self.split_from is not None:
+            source, vertical = self.split_from
+            self.split_from = None
+            self.group = source.group
+            self.page = self.group.page
+            self.group.insert(self, source, vertical)
+        else:
+            info = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+            info.set_name(f"ssh-info-{self.session_id}")
+            if self.snapshot.environment:
+                info.append(Gtk.Label(label=self.snapshot.environment, xalign=0))
+            info.append(Gtk.Label(label=format_connection_label(self.snapshot),
+                                  xalign=0))
+            self.color_marker = self._build_color_marker()
+            self.group = PaneGroup(self.notebook)
+            self.group.build(self, info, self.color_marker)
+            self.page = self.group.page
         self._switch_page_handler = self.notebook.connect(
             "switch-page", self._on_notebook_switch_page)
         panel = self._selected_sftp_panel()
@@ -800,8 +806,41 @@ class SshTab:
                 self._update_transfer_strip)
             self._update_transfer_strip()
 
+    def place_actions(self, tab_actions) -> None:
+        target = tab_actions if tab_actions is not None \
+            else self._pane_header.actions
+        for button in (self.reconnect_button, self.cancel_button):
+            parent = button.get_parent()
+            if parent is target:
+                continue
+            if parent is not None:
+                parent.remove(button)
+            target.append(button)
+
+    def update_pane_header(self, *, split, active, maximized) -> None:
+        self._pane_header.update(split, active, maximized)
+
+    def request_split(self, vertical) -> None:
+        if self.split_handler is None or self.group is None or self._page_removed \
+                or self._window_closing or self._tab_stopping:
+            return
+        if not self.group.can_split(self, vertical):
+            self._on_status(_("Not enough space to split the terminal"))
+            return
+        self.split_handler(self, vertical)
+
+    def is_process_running(self) -> bool:
+        return self.state == STATE_RUNNING
+
+    def confirm_process_close(self, callback, message):
+        parent = self.notebook.get_root()
+        if self._confirm_close is _confirm_active_process:
+            return _confirm_active_process(parent, callback, message)
+        return self._confirm_close(parent, callback)
+
     def _on_notebook_switch_page(self, _notebook, page, _page_num) -> None:
-        if page is not self.page or self._page_removed \
+        if page is not self.page or self.group.active is not self \
+                or self._page_removed \
                 or self._window_closing:
             return
         from gi.repository import GLib
@@ -831,7 +870,8 @@ class SshTab:
         return False
 
     def _restore_terminal_focus(self, previous_focus) -> bool:
-        if self._page_removed or self._window_closing or self.terminal is None:
+        if self._page_removed or self._window_closing or self.terminal is None \
+                or self.group.active is not self:
             return False
         root = self.notebook.get_root()
         if root is None or not root.is_active() \
@@ -1155,7 +1195,15 @@ class SshTab:
                     self._begin_tab_stop()
 
         try:
-            dialog = confirm(self.notebook.get_root(), confirmed)
+            split = self.group is not None and self.group.is_split
+            if split and confirm is _confirm_active_process:
+                dialog = confirm(self.notebook.get_root(), confirmed,
+                                 _("Close the pane and terminate its SSH process?"))
+            elif split and confirm is _confirm_active_transfer:
+                dialog = confirm(self.notebook.get_root(), confirmed,
+                                 message=_("Close the pane and cancel its file transfers?"))
+            else:
+                dialog = confirm(self.notebook.get_root(), confirmed)
             if self._close_confirmation_token is token:
                 self._close_confirmation = dialog
         except Exception as exc:
@@ -1164,6 +1212,8 @@ class SshTab:
 
     def block_reconnect(self) -> None:
         self._window_closing = True
+        if self.group is not None:
+            self.group.cancel_confirmation()
         if self.terminal_usability is not None:
             self.terminal_usability.cancel()
         if self.terminal_zoom is not None:
@@ -1386,10 +1436,8 @@ class SshTab:
         if self.terminal is not None and self.terminal.get_pty() is not None:
             self.terminal.set_pty(None)
         self._update_reconnect_button()
-        if self.page is not None:
-            page_number = self.notebook.page_num(self.page)
-            if page_number >= 0:
-                self.notebook.remove_page(page_number)
+        if self.group is not None:
+            self.group.remove(self)
         try:
             self._on_closed(self)
         except Exception:
@@ -1599,7 +1647,7 @@ def _apply_saved_terminal_font(app, terminal) -> None:
 
 def _create_ssh_tab(app, layout, generation, snapshot, error,
                     tab_factory, profile_kind="persistent",
-                    route_plan=None) -> bool:
+                    route_plan=None, split_from=None) -> bool:
     if generation != getattr(app, "_ssh_generation", 0) \
             or getattr(app, "_ssh_window_closing", False) \
             or getattr(layout, "catalog_stack", None) is None:
@@ -1632,6 +1680,13 @@ def _create_ssh_tab(app, layout, generation, snapshot, error,
     def on_closed(tab):
         registry.pop(tab.session_id, None)
 
+    def split(source, vertical):
+        _create_ssh_tab(app, layout, getattr(app, "_ssh_generation", 0),
+                        source.snapshot, None, tab_factory,
+                        profile_kind=source.profile_kind,
+                        route_plan=source.route_plan,
+                        split_from=(source, vertical))
+
     tab = None
     try:
         factory_kwargs = {}
@@ -1645,6 +1700,8 @@ def _create_ssh_tab(app, layout, generation, snapshot, error,
         if isinstance(tab, SshTab):
             tab.profile_kind = profile_kind
             tab.sftp.profile_kind = profile_kind
+            tab.split_from = split_from
+            tab.split_handler = split
         registry[tab.session_id] = tab
         tab.start()
         terminal = getattr(tab, "terminal", None)
@@ -1655,6 +1712,8 @@ def _create_ssh_tab(app, layout, generation, snapshot, error,
                 getattr(app, "_ui_settings", None), "terminal_theme", "dark")
             apply_terminal_theme(terminal, terminal_theme=terminal_theme)
             _apply_saved_terminal_font(app, terminal)
+            if split_from is not None:
+                terminal.grab_focus()
     except Exception as exc:
         if tab is not None:
             registry.pop(tab.session_id, None)

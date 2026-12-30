@@ -101,13 +101,20 @@ class TerminalUsabilityController:
         import gi
 
         gi.require_version("Vte", "3.91")
-        from gi.repository import Gio, Vte
+        from gi.repository import Gio, GLib, Vte
+
+        from navskel.ui.terminal_panes import pane_accelerator
 
         terminal = self.terminal_ref()
         controller_ref = weakref.ref(self)
         menu_model = Gio.Menu()
         menu_model.append(_("Copy"), "terminal.copy")
         menu_model.append(_("Paste"), "terminal.paste")
+        find = Gio.MenuItem.new(_("Find…"), "terminal.find")
+        find.set_attribute_value(
+            "accel", GLib.Variant("s", pane_accelerator("find")))
+        menu_model.append_item(find)
+        self._append_pane_items(menu_model)
         terminal.set_context_menu_model(menu_model)
 
         actions = Gio.SimpleActionGroup()
@@ -135,6 +142,10 @@ class TerminalUsabilityController:
         self.paste_action.connect("activate", paste)
         actions.add_action(self.copy_action)
         actions.add_action(self.paste_action)
+        for name in ("find", *self.pane_actions):
+            action = Gio.SimpleAction.new(name, None)
+            action.connect("activate", self._pane_action_handler(name))
+            actions.add_action(action)
         terminal.insert_action_group("terminal", actions)
 
         def selection_changed(_terminal):
@@ -145,6 +156,34 @@ class TerminalUsabilityController:
 
         terminal.connect("selection-changed", selection_changed)
         self.copy_action.set_enabled(bool(terminal.get_has_selection()))
+
+    pane_actions = ("split-right", "split-down", "maximize", "close")
+
+    def _append_pane_items(self, menu_model) -> None:
+        from gi.repository import Gio, GLib
+
+        from navskel.ui.terminal_panes import pane_accelerator
+
+        section = Gio.Menu()
+        for name, label in zip(self.pane_actions, (
+                _("Split right"), _("Split down"),
+                _("Maximize or restore pane"), _("Close pane"))):
+            item = Gio.MenuItem.new(label, f"terminal.{name}")
+            item.set_attribute_value(
+                "accel", GLib.Variant("s", pane_accelerator(name)))
+            section.append_item(item)
+        menu_model.append_section(None, section)
+
+    def _pane_action_handler(self, name):
+        tab_ref = self.tab_ref
+
+        def activate(_action, _parameter):
+            tab = tab_ref()
+            group = getattr(tab, "group", None)
+            if group is not None:
+                group.run_action(tab, name)
+
+        return activate
 
     def _valid(self, serial, attempt_id, state) -> bool:
         tab = self.tab_ref()

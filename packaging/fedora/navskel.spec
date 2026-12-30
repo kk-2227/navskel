@@ -1,5 +1,5 @@
 Name:           navskel
-Version:        0.1.1
+Version:        0.2.0
 Release:        1%{?dist}
 Summary:        SSH server catalog and SFTP manager for GTK4
 License:        MIT
@@ -69,6 +69,11 @@ msgfmt --check --check-format --output-file=/dev/null locale/ru/LC_MESSAGES/ru.p
 %lang(ru) %{_datadir}/locale/ru/LC_MESSAGES/navskel.mo
 
 %changelog
+* Wed Dec 30 2026 Alexander Stadnikov - 0.2.0-1.fc45
+- Split a terminal tab into independent SSH panes.
+- Search terminal history and switch tabs with the keyboard.
+- Keep permissions of a data directory reached through a symbolic link.
+
 * Tue Dec 29 2026 Alexander Stadnikov - 0.1.1-1.fc45
 - Use a private OpenSSH configuration for direct terminals.
 - Restrict permissions of the database, its backups and directory.

@@ -1772,6 +1772,10 @@ def main(argv=None, ui_settings=None) -> int:
                 lambda name, work, done: _run_catalog_task(app, layout, name, work, done))
             from navskel.ui.ssh_tab import install_catalog_activation
             install_catalog_activation(app, layout)
+            from navskel.ui.terminal_panes import install_tab_shortcuts
+            install_tab_shortcuts(
+                layout.window, layout.notebook,
+                lambda: getattr(app, "_ssh_tabs", {}).values())
             layout.window.connect(
                 "close-request",
                 lambda _w: _on_main_window_close(app, layout))

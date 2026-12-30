@@ -13,35 +13,16 @@ Navskel is a desktop SSH connection manager for Linux. Keep a server list, open 
 
 Click to enlarge. Hosts, terminal output and files are examples.
 
-## Install 0.1.1
+## Install 0.2.0
 
 Download the package for your distribution and `SHA256SUMS` from [Releases](https://github.com/kk-2227/navskel/releases). The packages are unsigned. From the download directory, run `sha256sum --ignore-missing -c SHA256SUMS` and check for **OK** next to your file.
 
 | System | Installation |
 |---|---|
-| Debian 13 | `sudo apt install ./navskel_0.1.1-1_all.deb` |
-| Fedora 45 | `sudo dnf install ./navskel-0.1.1-1.fc45.noarch.rpm` |
-| ALT Linux Regular | Use the ALT RPM and the steps below. |
-| Other distributions (x86_64) | `flatpak install --user ./navskel-0.1.1-x86_64.flatpak` |
-
-<details>
-<summary>ALT Linux Regular (x86_64) · local apt-rpm repository</summary>
-
-Use a dedicated directory and a fresh source file. Review the simulated transaction before installing. ALT Regular tracks Sisyphus, so available dependencies can change.
-
-```bash
-sudo apt-get install apt-repo-tools
-install -d -m 755 ~/navskel-rpm-repo/x86_64/{RPMS.local,base}
-cp navskel-0.1.1-alt1.noarch.rpm ~/navskel-rpm-repo/x86_64/RPMS.local/
-genbasedir --topdir="$HOME/navskel-rpm-repo" --no-oldhashfile --bz2only x86_64 local
-echo "rpm-dir file://$HOME/navskel-rpm-repo x86_64 local" | sudo tee /etc/apt/sources.list.d/zz-navskel-local.list
-sudo apt-get update
-sudo apt-get -s install navskel
-```
-
-If the plan looks right, run `sudo apt-get install navskel`. To remove the temporary source afterwards, delete only the `zz-navskel-local.list` file you just created and run `sudo apt-get update`.
-
-</details>
+| Debian 13 | `sudo apt install ./navskel_0.2.0-1_all.deb` |
+| Fedora 45 | `sudo dnf install ./navskel-0.2.0-1.fc45.noarch.rpm` |
+| ALT Linux Regular | Open the ALT RPM in GNOME Software and click **Install** or **Update**, or run `sudo apt-get update && sudo apt-get install ./navskel-0.2.0-alt1.noarch.rpm` |
+| Other distributions (x86_64) | `flatpak install --user ./navskel-0.2.0-x86_64.flatpak` |
 
 <details>
 <summary>Flatpak · data, folders and updates</summary>
@@ -64,6 +45,29 @@ Launch **Navskel** from the applications menu or run `navskel` (Flatpak: `flatpa
 3. Save and double-click the entry to open a terminal. On first connection, compare the host key fingerprint with a trusted source. If it changes unexpectedly, stop and verify the change.
 
 Use **Quick connect** for a one-off session. Group saved hosts in folders, mark favorites and search by name, address or username. A color or environment label helps distinguish production from staging.
+
+### Split a tab
+
+Right-click the terminal and choose **Split right** or **Split down**. Each pane is a separate SSH session to the same server. Click a pane to focus it and drag the divider to resize. SFTP follows the active pane.
+
+| Split tab, light | Split tab, dark |
+|:---:|:---:|
+| [![Split terminal in light mode](screenshots/light-split.png)](screenshots/light-split.png) | [![Split terminal in dark mode](screenshots/dark-split.png)](screenshots/dark-split.png) |
+
+### Search and switch tabs
+
+Press **Ctrl+Shift+F** or choose **Find…** from the right-click menu to search the active pane's history. **Enter** goes to the previous match, **Shift+Enter** to the next, **Esc** closes the search.
+
+| Action | Keys |
+|---|---|
+| Split right / down | Ctrl+Shift+E / Ctrl+Shift+D |
+| Previous / next pane | Ctrl+Shift+A / Ctrl+Shift+S |
+| Maximize or restore a pane | Ctrl+Shift+X |
+| Close a pane | Ctrl+Shift+W |
+| Next / previous tab | Ctrl+Tab / Ctrl+Shift+Tab, or Ctrl+PageDown / Ctrl+PageUp |
+| Go to a tab by number | Alt+1…9 |
+
+With several tabs open, the tab keys no longer reach programs running on the server.
 
 ### Jump hosts
 

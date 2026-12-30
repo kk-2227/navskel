@@ -436,11 +436,13 @@ def apply_terminal_theme(terminal, gtk_settings=None,
         terminal.set_color_highlight_foreground(rgba(foreground))
 
     parent = terminal.get_parent()
-    if parent is not None and parent.has_css_class("ssh-terminal-page"):
-        parent.remove_css_class("terminal-dark")
-        parent.remove_css_class("terminal-follow-theme")
-        parent.add_css_class(
-            "terminal-follow-theme" if follow else "terminal-dark")
+    while parent is not None:
+        if parent.has_css_class("ssh-terminal-page"):
+            parent.remove_css_class("terminal-dark")
+            parent.remove_css_class("terminal-follow-theme")
+            parent.add_css_class(
+                "terminal-follow-theme" if follow else "terminal-dark")
+        parent = parent.get_parent()
 
 
 def _channel(value):

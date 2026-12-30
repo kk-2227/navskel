@@ -2172,3 +2172,51 @@ msgstr "Архитектура"
 
 msgid "Display backend"
 msgstr "Графическая подсистема"
+
+msgid "Close pane"
+msgstr "Закрыть панель"
+
+msgid "Maximize pane"
+msgstr "Развернуть панель"
+
+msgid "Restore panes"
+msgstr "Вернуть все панели"
+
+msgid "Split right"
+msgstr "Разделить вправо"
+
+msgid "Split down"
+msgstr "Разделить вниз"
+
+msgid "Maximize or restore pane"
+msgstr "Развернуть или вернуть панель"
+
+msgid "Not enough space to split the terminal"
+msgstr "Недостаточно места, чтобы разделить терминал"
+
+msgid "Close the pane and terminate its SSH process?"
+msgstr "Закрыть панель и завершить её SSH-процесс?"
+
+msgid "Close the pane and cancel its file transfers?"
+msgstr "Закрыть панель и отменить её передачи файлов?"
+
+msgid "Close the tab and terminate all its SSH processes?"
+msgstr "Закрыть вкладку и завершить все её SSH-процессы?"
+
+msgid "Find…"
+msgstr "Найти…"
+
+msgid "Find in terminal"
+msgstr "Найти в терминале"
+
+msgid "Previous match"
+msgstr "Предыдущее совпадение"
+
+msgid "Next match"
+msgstr "Следующее совпадение"
+
+msgid "Close search"
+msgstr "Закрыть поиск"
+
+msgid "No matches"
+msgstr "Не найдено"

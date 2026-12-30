@@ -1,6 +1,7 @@
 import glob
 import logging
 import os
+import re
 import sqlite3
 import stat
 import threading
@@ -37,6 +38,8 @@ BUSY_TIMEOUT_MS = 5000
 
 _LOG = logging.getLogger(__name__)
 _PROTECT_LOCK = threading.Lock()
+_BACKUP_SUFFIX_RE = re.compile(
+    r"\.(?:v[0-9]+\.bak(?:\.retry-[0-9a-f]{32})?|import-[0-9a-f]{32}\.bak)")
 
 _AUTH_METHOD_VALUES = tuple(m.value for m in AuthMethod)
 
@@ -115,8 +118,10 @@ def _protect_database_files(path: Path, *, create: bool) -> None:
     real = path.resolve()
     # Serialized so a creating descriptor is never closed while another thread already holds SQLite locks.
     with _PROTECT_LOCK:
-        if real.parent == default_database_path().parent.resolve():
-            _tighten_mode(real.parent, 0o700, stat.S_ISDIR)
+        app_dir = default_database_path().parent
+        if real.parent == app_dir.resolve():
+            # Unresolved on purpose: a symlinked data directory may be shared, so its target keeps its mode.
+            _tighten_mode(app_dir, 0o700, stat.S_ISDIR)
         if create:
             try:
                 os.close(os.open(real, os.O_RDWR | os.O_CREAT | os.O_EXCL
@@ -126,8 +131,8 @@ def _protect_database_files(path: Path, *, create: bool) -> None:
                 pass
         for suffix in ("", "-wal", "-shm", "-journal"):
             _tighten_mode(Path(f"{real}{suffix}"), 0o600, stat.S_ISREG)
-        for pattern in (".v*.bak*", ".import-*.bak"):
-            for backup in real.parent.glob(glob.escape(real.name) + pattern):
+        for backup in real.parent.glob(glob.escape(real.name) + ".*"):
+            if _BACKUP_SUFFIX_RE.fullmatch(backup.name[len(real.name):]):
                 _tighten_mode(backup, 0o600, stat.S_ISREG)
 
 

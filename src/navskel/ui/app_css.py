@@ -212,6 +212,50 @@ def build_css(dark: bool, scale_percent: int | None = None,
             "}")
     elif terminal_theme not in (None, "dark", "follow"):
         raise ValueError("invalid terminal theme")
+    rows.append(
+        ".terminal-pane-header {\n"
+        f"  font-size: {px(12)}px;\n"
+        f"  padding: 0 {px(4)}px;\n"
+        "  border-top: 2px solid transparent;\n"
+        "}")
+    rows.append(
+        ".terminal-search {\n"
+        f"  font-size: {px(13)}px;\n"
+        f"  padding: {px(2)}px {px(4)}px;\n"
+        "}")
+    rows.append(
+        ".terminal-search button {\n"
+        f"  min-height: {px(24)}px;\n"
+        f"  min-width: {px(24)}px;\n"
+        "  padding: 0;\n"
+        "}")
+    rows.append(
+        ".terminal-search entry { min-height: "
+        f"{px(24)}px; }}")
+    rows.append(
+        ".terminal-pane-header button {\n"
+        "  background: none;\n"
+        "  border: none;\n"
+        "  box-shadow: none;\n"
+        "  color: inherit;\n"
+        f"  min-height: {px(20)}px;\n"
+        f"  min-width: {px(20)}px;\n"
+        f"  padding: 0 {px(4)}px;\n"
+        "}")
+    rows.append(
+        ".terminal-pane-header button:hover {\n"
+        "  background: alpha(currentColor, 0.15);\n"
+        "}")
+    rows.append(
+        ".terminal-pane-header.active {\n"
+        f"  border-top-color: {colors['primary_bg']};\n"
+        "  background-color: alpha(currentColor, 0.12);\n"
+        "}")
+    rows.append(".terminal-pane-header.active label { font-weight: bold; }")
+    rows.append(
+        ".terminal-split > separator {\n"
+        f"  background-color: {colors['separator']};\n"
+        "}")
     rows.append(f"#app-window {{ background-color: {colors['window_bg']}; }}")
     rows.append(f"#app-root {{ background-color: {colors['window_bg']}; }}")
     rows.append(f"#app-toolbar {{ background-color: {colors['toolbar_bg']}; }}")

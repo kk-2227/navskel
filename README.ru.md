@@ -13,35 +13,16 @@ Navskel — менеджер SSH-подключений для Linux. В одн�
 
 Нажмите на снимок, чтобы увеличить его. Серверы, вывод терминала и файлы вымышлены.
 
-## Установка 0.1.1
+## Установка 0.2.0
 
 Скачайте из [раздела Releases](https://github.com/kk-2227/navskel/releases) пакет для своего дистрибутива и файл `SHA256SUMS`. Пакеты не подписаны. В каталоге загрузки выполните `sha256sum --ignore-missing -c SHA256SUMS` и проверьте, что напротив вашего файла стоит **OK**.
 
 | Система | Установка |
 |---|---|
-| Debian 13 | `sudo apt install ./navskel_0.1.1-1_all.deb` |
-| Fedora 45 | `sudo dnf install ./navskel-0.1.1-1.fc45.noarch.rpm` |
-| ALT Linux Regular | Скачайте RPM для ALT и раскройте инструкцию ниже. |
-| Другие дистрибутивы (x86_64) | `flatpak install --user ./navskel-0.1.1-x86_64.flatpak` |
-
-<details>
-<summary>ALT Linux Regular (x86_64) · локальный репозиторий apt-rpm</summary>
-
-Используйте отдельный каталог и новое имя файла источника. Перед установкой проверьте план транзакции. В ALT Regular набор зависимостей меняется вместе с Sisyphus.
-
-```bash
-sudo apt-get install apt-repo-tools
-install -d -m 755 ~/navskel-rpm-repo/x86_64/{RPMS.local,base}
-cp navskel-0.1.1-alt1.noarch.rpm ~/navskel-rpm-repo/x86_64/RPMS.local/
-genbasedir --topdir="$HOME/navskel-rpm-repo" --no-oldhashfile --bz2only x86_64 local
-echo "rpm-dir file://$HOME/navskel-rpm-repo x86_64 local" | sudo tee /etc/apt/sources.list.d/zz-navskel-local.list
-sudo apt-get update
-sudo apt-get -s install navskel
-```
-
-Если план вас устраивает, выполните `sudo apt-get install navskel`. Чтобы отключить временный источник после установки, удалите только созданный выше файл `zz-navskel-local.list` и выполните `sudo apt-get update`.
-
-</details>
+| Debian 13 | `sudo apt install ./navskel_0.2.0-1_all.deb` |
+| Fedora 45 | `sudo dnf install ./navskel-0.2.0-1.fc45.noarch.rpm` |
+| ALT Linux Regular | Откройте RPM для ALT в «Приложениях» GNOME и нажмите **Установить** или **Обновить**. Либо выполните `sudo apt-get update && sudo apt-get install ./navskel-0.2.0-alt1.noarch.rpm` |
+| Другие дистрибутивы (x86_64) | `flatpak install --user ./navskel-0.2.0-x86_64.flatpak` |
 
 <details>
 <summary>Flatpak · данные, папки и обновления</summary>
@@ -64,6 +45,29 @@ sudo apt-get -s install navskel
 3. Сохраните запись и дважды щёлкните по ней, чтобы открыть терминал. При первом подключении сверьте отпечаток ключа сервера с доверенным источником. Если ключ неожиданно изменился, прервите подключение и выясните причину.
 
 Для разового сеанса есть **«Быстрое подключение»**. Серверы можно разложить по папкам, добавить в избранное и искать по имени, адресу или пользователю. Цвет и метка окружения помогают отличить рабочий сервер от тестового.
+
+### Разделение вкладки
+
+Нажмите правой кнопкой в терминале и выберите **Разделить вправо** или **Разделить вниз**. Каждая панель — отдельная SSH-сессия к тому же серверу. Щелчок по панели делает её активной, граница между панелями перетаскивается мышью. SFTP следует за активной панелью.
+
+| Разделённая вкладка, светлая тема | Разделённая вкладка, тёмная тема |
+|:---:|:---:|
+| [![Разделённый терминал, светлая тема](screenshots/light-split.png)](screenshots/light-split.png) | [![Разделённый терминал, тёмная тема](screenshots/dark-split.png)](screenshots/dark-split.png) |
+
+### Поиск и переключение вкладок
+
+**Ctrl+Shift+F** или **Найти…** в меню правой кнопки открывает поиск по истории активной панели. **Enter** — предыдущее совпадение, **Shift+Enter** — следующее, **Esc** закрывает поиск.
+
+| Действие | Клавиши |
+|---|---|
+| Разделить вправо / вниз | Ctrl+Shift+E / Ctrl+Shift+D |
+| Предыдущая / следующая панель | Ctrl+Shift+A / Ctrl+Shift+S |
+| Развернуть или вернуть панель | Ctrl+Shift+X |
+| Закрыть панель | Ctrl+Shift+W |
+| Следующая / предыдущая вкладка | Ctrl+Tab / Ctrl+Shift+Tab или Ctrl+PageDown / Ctrl+PageUp |
+| Вкладка по номеру | Alt+1…9 |
+
+Пока открыто несколько вкладок, клавиши переключения не доходят до программ на сервере.
 
 ### Промежуточные серверы (ProxyJump)
 
