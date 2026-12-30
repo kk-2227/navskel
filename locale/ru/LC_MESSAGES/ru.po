@@ -418,6 +418,12 @@ msgstr "агент"
 msgid "%(endpoint)s · %(auth)s"
 msgstr "%(endpoint)s · %(auth)s"
 
+msgid "Connecting…"
+msgstr "Подключение…"
+
+msgid "Connection failed or was lost (code 255); see terminal output"
+msgstr "Подключение не удалось или прервалось (код 255); см. вывод терминала"
+
 msgid "SSH process exited (code %(code)s)"
 msgstr "SSH-процесс завершён (код %(code)s)"
 

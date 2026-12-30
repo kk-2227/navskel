@@ -145,7 +145,7 @@ python3 - <<'EOF'
 import glob, subprocess
 old = glob.glob('/oldout/navskel-*.noarch.rpm')[0]
 old_evr = subprocess.check_output(['rpm', '-qp', '--qf', '%{VERSION}-%{RELEASE}', old], text=True)
-assert old_evr == '0.2.1-0.test.fc45', old_evr
+assert old_evr == '0.2.2-0.test.fc45', old_evr
 print('OLD_TEST_RPM_EVR=' + old_evr)
 EOF
 """
@@ -364,8 +364,8 @@ def build_test_only_old_rpm(tmp_root: Path, output_root: Path) -> tuple[Path, di
 
     srpm_mount = tmp_root / "srpm-mount"
     srpm_mount.mkdir()
-    shutil.copy2(output_root / "navskel-0.2.1-1.fc45.src.rpm", srpm_mount / "navskel-0.2.1-1.fc45.src.rpm")
-    (srpm_mount / "navskel-0.2.1-1.fc45.src.rpm").chmod(0o644)
+    shutil.copy2(output_root / "navskel-0.2.2-1.fc45.src.rpm", srpm_mount / "navskel-0.2.2-1.fc45.src.rpm")
+    (srpm_mount / "navskel-0.2.2-1.fc45.src.rpm").chmod(0o644)
 
     name = f"navskel-fedora-oldbuild-{os.getpid()}"
     cmd = [
@@ -405,7 +405,7 @@ def build_test_only_old_rpm(tmp_root: Path, output_root: Path) -> tuple[Path, di
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Install and smoke-test Navskel RPM in clean Fedora 45 Podman container.")
-    parser.add_argument("--rpm", type=Path, default=None, help="Path to binary RPM (default dist/fedora/navskel-0.2.1-1.fc45.noarch.rpm).")
+    parser.add_argument("--rpm", type=Path, default=None, help="Path to binary RPM (default dist/fedora/navskel-0.2.2-1.fc45.noarch.rpm).")
     parser.add_argument("--inspect-only", action="store_true", help="Inspect payload, SRPM and rpmlint without runtime container.")
     args = parser.parse_args()
 

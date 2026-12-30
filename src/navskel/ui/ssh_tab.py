@@ -44,6 +44,7 @@ STATE_EXITED = "exited"
 
 STATUS_STARTING = _("Starting SSH…")
 STATUS_RUNNING = _("SSH process started")
+STATUS_CONNECTING = _("Connecting…")
 STATUS_CLOSING = _("Stopping SSH…")
 STATUS_SFTP_CLOSING = _("Closing SFTP…")
 STATUS_SFTP_CLOSE_TIMEOUT = _("SFTP did not stop within 5 seconds")
@@ -108,6 +109,8 @@ def format_child_exit_status(status) -> str:
         return STATUS_EXITED
     if code < 0:
         return STATUS_EXITED
+    if code == 255:
+        return _("Connection failed or was lost (code 255); see terminal output")
     return _("SSH process exited (code %(code)s)") % {"code": code}
 
 
@@ -349,6 +352,7 @@ class SshTab:
         self.split_handler = None
         self.pane_shortcuts = None
         self._pane_header = None
+        self._pane_status = STATUS_STARTING
         self.clipboard_controller = None
         self.terminal_usability = None
         self.terminal_zoom = None
@@ -523,6 +527,7 @@ class SshTab:
             if self._askpass_request is not request:
                 return
             self._askpass_waiter = self._askpass_request = None
+            self._update_pane_state()
             if secret is not None:
                 self._askpass_tried[kind] = secret
                 self._askpass_answered = time.monotonic()
@@ -531,6 +536,7 @@ class SshTab:
                 self._cancel_authentication()
 
         self._askpass_request = request
+        self._update_pane_state()
         try:
             self._askpass_waiter = self.group.secrets.request(
                 SftpAuthRequest(
@@ -577,6 +583,7 @@ class SshTab:
     def _drop_askpass_request(self) -> None:
         waiter, self._askpass_waiter = self._askpass_waiter, None
         request, self._askpass_request = self._askpass_request, None
+        self._update_pane_state()
         if waiter is not None:
             waiter.cancel()
         if request is not None:
@@ -812,13 +819,31 @@ class SshTab:
 
     def _publish_status(self, text) -> None:
         if self._pane_header is not None:
-            self._pane_header.status.set_text(text)
+            self._pane_status = text
+            self._update_pane_state()
         try:
             self._on_status(text)
         except Exception:
             log_failure("статус SSH-вкладки")
 
+    def _pane_state(self) -> str:
+        if self.state == STATE_EXITED:
+            return "stopped"
+        if self.state == STATE_RUNNING and not self._route_connecting \
+                and self._askpass_request is None:
+            return "running"
+        return "busy"
+
+    def _update_pane_state(self) -> None:
+        if self._pane_header is not None:
+            state = self._pane_state()
+            text = self._pane_status
+            if state == "busy" and text == STATUS_RUNNING:
+                text = STATUS_CONNECTING
+            self._pane_header.show_state(state, text)
+
     def _update_reconnect_button(self) -> None:
+        self._update_pane_state()
         if self.reconnect_button is not None:
             available = (self.state == STATE_EXITED
                          and not self._page_removed
@@ -899,15 +924,9 @@ class SshTab:
             self.page = self.group.page
             self.group.insert(self, source, vertical)
         else:
-            info = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-            info.set_name(f"ssh-info-{self.session_id}")
-            if self.snapshot.environment:
-                info.append(Gtk.Label(label=self.snapshot.environment, xalign=0))
-            info.append(Gtk.Label(label=format_connection_label(self.snapshot),
-                                  xalign=0))
             self.color_marker = self._build_color_marker()
             self.group = PaneGroup(self.notebook)
-            self.group.build(self, info, self.color_marker)
+            self.group.build(self, self.color_marker)
             self.page = self.group.page
         self._switch_page_handler = self.notebook.connect(
             "switch-page", self._on_notebook_switch_page)

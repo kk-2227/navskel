@@ -161,7 +161,7 @@ def check_lintian(out_logs: Path) -> list[dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Install and smoke-test Navskel DEB in clean Podman runtime.")
-    parser.add_argument("--deb", type=Path, default=ROOT / "dist" / "debian" / "navskel_0.2.1-1_all.deb")
+    parser.add_argument("--deb", type=Path, default=ROOT / "dist" / "debian" / "navskel_0.2.2-1_all.deb")
     parser.add_argument("--skip-payload-lint-check", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--inspect-only", action="store_true", help="Inspect payload and lintian without running a runtime container.")
     args = parser.parse_args()
@@ -196,8 +196,8 @@ def main() -> int:
 
         icons_dir = ROOT / "data" / "icons" / "hicolor"
         expected = {
-            "version": "0.2.1",
-            "package_version": "0.2.1-1",
+            "version": "0.2.2",
+            "package_version": "0.2.2-1",
             "app_id": "io.github.kk_2227.Navskel",
             "icons": {
                 p.relative_to(icons_dir).as_posix(): sha256_file(p)

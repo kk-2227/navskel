@@ -216,8 +216,23 @@ def build_css(dark: bool, scale_percent: int | None = None,
         ".terminal-pane-header {\n"
         f"  font-size: {px(12)}px;\n"
         f"  padding: 0 {px(4)}px;\n"
-        "  border-top: 2px solid transparent;\n"
         "}")
+    rows.append(".terminal-pane.split { border: 2px solid transparent; }")
+    rows.append(
+        f".terminal-pane.split.active {{ border-color: {colors['primary_bg']}; }}")
+    rows.append(
+        ".terminal-pane-state { "
+        f"min-width: {px(20)}px; min-height: {px(16)}px; }}")
+    rows.append(
+        ".terminal-pane-state > box {\n"
+        f"  min-width: {px(8)}px;\n"
+        f"  min-height: {px(8)}px;\n"
+        "  border-radius: 50%;\n"
+        "}")
+    for state, color in (("running", "#2ea043"), ("busy", "#d29922"),
+                         ("stopped", "#e5484d")):
+        rows.append(
+            f".terminal-pane-state.{state} > box {{ background-color: {color}; }}")
     rows.append(
         ".terminal-search {\n"
         f"  font-size: {px(13)}px;\n"
@@ -238,8 +253,8 @@ def build_css(dark: bool, scale_percent: int | None = None,
         "  border: none;\n"
         "  box-shadow: none;\n"
         "  color: inherit;\n"
-        f"  min-height: {px(20)}px;\n"
-        f"  min-width: {px(20)}px;\n"
+        f"  min-height: {px(16)}px;\n"
+        f"  min-width: {px(24)}px;\n"
         f"  padding: 0 {px(4)}px;\n"
         "}")
     rows.append(
@@ -248,8 +263,7 @@ def build_css(dark: bool, scale_percent: int | None = None,
         "}")
     rows.append(
         ".terminal-pane-header.active {\n"
-        f"  border-top-color: {colors['primary_bg']};\n"
-        "  background-color: alpha(currentColor, 0.12);\n"
+        f"  background-color: alpha({colors['primary_bg']}, 0.35);\n"
         "}")
     rows.append(".terminal-pane-header.active label { font-weight: bold; }")
     rows.append(

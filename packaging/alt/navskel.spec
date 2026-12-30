@@ -3,7 +3,7 @@
 %define _compress_method none
 
 Name:           navskel
-Version:        0.2.1
+Version:        0.2.2
 Release:        alt1
 Summary:        SSH server catalog and SFTP manager for GTK4
 Group:          Networking/Remote access
@@ -69,6 +69,11 @@ PYTHONPATH=%{buildroot}%{python3_sitelibdir_noarch} \
 %{_mandir}/man1/navskel.1*
 
 %changelog
+* Wed Dec 30 2026 Alexander Stadnikov <59662457+kk-2227@users.noreply.github.com> 0.2.2-alt1
+- Show the pane state as a coloured dot with details in its tooltip.
+- Outline the active pane.
+- Move connection details from the line above the terminal to the tab tooltip.
+
 * Wed Dec 30 2026 Alexander Stadnikov <59662457+kk-2227@users.noreply.github.com> 0.2.1-alt1
 - Ask for the SSH password once per tab and keep it in memory only.
 - Report at once when SFTP cannot use password login.

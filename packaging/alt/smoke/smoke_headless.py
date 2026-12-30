@@ -252,14 +252,14 @@ def main() -> None:
 
     root_cwd_import = subprocess.run(
         ["/usr/bin/python3", "-I", "-B", "-c",
-         "import navskel, navskel.i18n; assert navskel.__version__ == '0.2.1'; assert str(navskel.i18n.LOCALE_DIR) == '/usr/share/locale'"],
+         "import navskel, navskel.i18n; assert navskel.__version__ == '0.2.2'; assert str(navskel.i18n.LOCALE_DIR) == '/usr/share/locale'"],
         cwd="/", capture_output=True, text=True, timeout=30,
         env={"HOME": "/tmp", "PATH": "/usr/bin:/bin"},
     )
     assert root_cwd_import.returncode == 0, root_cwd_import.stderr
 
     assert Path("/usr/share/man/man1/navskel.1").is_file()
-    assert Path("/usr/share/doc/navskel-0.2.1/LICENSE").is_file()
+    assert Path("/usr/share/doc/navskel-0.2.2/LICENSE").is_file()
 
     report = {
         "phase": "installed-headless",

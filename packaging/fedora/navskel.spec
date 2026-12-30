@@ -1,5 +1,5 @@
 Name:           navskel
-Version:        0.2.1
+Version:        0.2.2
 Release:        1%{?dist}
 Summary:        SSH server catalog and SFTP manager for GTK4
 License:        MIT
@@ -69,6 +69,11 @@ msgfmt --check --check-format --output-file=/dev/null locale/ru/LC_MESSAGES/ru.p
 %lang(ru) %{_datadir}/locale/ru/LC_MESSAGES/navskel.mo
 
 %changelog
+* Wed Dec 30 2026 Alexander Stadnikov - 0.2.2-1.fc45
+- Show the pane state as a coloured dot with details in its tooltip.
+- Outline the active pane.
+- Move connection details from the line above the terminal to the tab tooltip.
+
 * Wed Dec 30 2026 Alexander Stadnikov - 0.2.1-1.fc45
 - Ask for the SSH password once per tab and keep it in memory only.
 - Report at once when SFTP cannot use password login.

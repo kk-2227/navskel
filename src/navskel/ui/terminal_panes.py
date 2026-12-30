@@ -116,17 +116,35 @@ def install_tab_shortcuts(window, notebook, sessions):
     return controller
 
 
+def format_tab_tooltip(snapshot, route_plan) -> str:
+    from navskel.ui.ssh_tab import format_connection_label
+
+    lines = [snapshot.environment] if snapshot.environment else []
+    lines.append(format_connection_label(snapshot))
+    if route_plan.hops:
+        lines.append(_("ProxyJump: %(route)s") % {
+            "route": " → ".join(hop.name for hop in route_plan.hops)})
+    return "\n".join(lines)
+
+
 class PaneHeader:
     def __init__(self, session):
-        from gi.repository import Gtk, Pango
+        from gi.repository import Gtk
 
         self.box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         self.box.add_css_class("terminal-pane-header")
         self.box.set_visible(False)
-        self.status = Gtk.Label(
-            xalign=0, hexpand=True, ellipsize=Pango.EllipsizeMode.END)
-        self.box.append(self.status)
-        self.actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        # The cell is wider than the dot so that its tooltip is easy to reach.
+        self.indicator = Gtk.Box(
+            hexpand=False, accessible_role=Gtk.AccessibleRole.IMG)
+        self.indicator.add_css_class("terminal-pane-state")
+        self.indicator.append(Gtk.Box(
+            hexpand=True, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER))
+        self.box.append(self.indicator)
+        self._state = None
+        self.actions = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL, spacing=6,
+            hexpand=True, halign=Gtk.Align.END)
         self.box.append(self.actions)
         self.maximize = Gtk.Button(focus_on_click=False)
         self.maximize.set_name(f"ssh-pane-maximize-{session.session_id}")
@@ -139,12 +157,25 @@ class PaneHeader:
         close.connect("clicked", lambda _button: session.request_close())
         self.box.append(close)
 
+    def show_state(self, state, text) -> None:
+        from gi.repository import Gtk
+
+        if state != self._state:
+            if self._state is not None:
+                self.indicator.remove_css_class(self._state)
+            self.indicator.add_css_class(state)
+            self._state = state
+        self.indicator.set_tooltip_text(text)
+        self.indicator.update_property([Gtk.AccessibleProperty.LABEL], [text])
+
     def update(self, split, active, maximized) -> None:
         self.box.set_visible(split)
-        if active:
-            self.box.add_css_class("active")
-        else:
-            self.box.remove_css_class("active")
+        for name, enabled in (("split", split), ("active", split and active)):
+            for widget in (self.box, self.box.get_parent()):
+                if enabled:
+                    widget.add_css_class(name)
+                else:
+                    widget.remove_css_class(name)
         self.maximize.set_icon_name(
             "view-restore-symbolic" if maximized else "view-fullscreen-symbolic")
         self.maximize.set_tooltip_text(
@@ -157,6 +188,7 @@ def build_pane(session, header):
     pane = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     pane.set_name(f"ssh-pane-{session.session_id}")
     pane.add_css_class("ssh-terminal-page")
+    pane.add_css_class("terminal-pane")
     pane.append(header.box)
     pane.append(session.terminal_search.bar)
     pane.append(session.terminal)
@@ -183,19 +215,20 @@ class PaneGroup:
         self._confirmation = None
         self._confirmation_token = None
 
-    def build(self, session, info, color_marker) -> None:
+    def build(self, session, color_marker) -> None:
         from gi.repository import Gtk
 
         self.page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.page.set_name(f"ssh-page-{session.session_id}")
         self.page.add_css_class("ssh-terminal-page")
-        self.page.append(info)
         self._root = session.pane
         self.page.append(self._root)
         self.sessions.append(session)
         self.active = session
 
         tab = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        tab.set_tooltip_text(
+            format_tab_tooltip(session.snapshot, session.route_plan))
         tab.append(Gtk.Label(label=session.snapshot.name))
         if color_marker is not None:
             tab.append(color_marker)

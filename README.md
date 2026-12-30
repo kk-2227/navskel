@@ -13,16 +13,16 @@ Navskel is a desktop SSH connection manager for Linux. Keep a server list, open 
 
 Click to enlarge. Hosts, terminal output and files are examples.
 
-## Install 0.2.1
+## Install 0.2.2
 
 Download the package for your distribution and `SHA256SUMS` from [Releases](https://github.com/kk-2227/navskel/releases). The packages are unsigned. From the download directory, run `sha256sum --ignore-missing -c SHA256SUMS` and check for **OK** next to your file.
 
 | System | Installation |
 |---|---|
-| Debian 13 | `sudo apt install ./navskel_0.2.1-1_all.deb` |
-| Fedora 45 | `sudo dnf install ./navskel-0.2.1-1.fc45.noarch.rpm` |
-| ALT Linux Regular | Open the ALT RPM in GNOME Software and click **Install** or **Update**, or run `sudo apt-get update && sudo apt-get install ./navskel-0.2.1-alt1.noarch.rpm` |
-| Other distributions (x86_64) | `flatpak install --user ./navskel-0.2.1-x86_64.flatpak` |
+| Debian 13 | `sudo apt install ./navskel_0.2.2-1_all.deb` |
+| Fedora 45 | `sudo dnf install ./navskel-0.2.2-1.fc45.noarch.rpm` |
+| ALT Linux Regular | Open the ALT RPM in GNOME Software and click **Install** or **Update**, or run `sudo apt-get update && sudo apt-get install ./navskel-0.2.2-alt1.noarch.rpm` |
+| Other distributions (x86_64) | `flatpak install --user ./navskel-0.2.2-x86_64.flatpak` |
 
 <details>
 <summary>Flatpak · data, folders and updates</summary>
@@ -51,6 +51,8 @@ Use **Quick connect** for a one-off session. Group saved hosts in folders, mark 
 ### Split a tab
 
 Right-click the terminal and choose **Split right** or **Split down**. Each pane is a separate SSH session to the same server. Click a pane to focus it and drag the divider to resize. SFTP follows the active pane.
+
+The dot in the pane header is yellow while connecting, green while the SSH process runs and red after it exits. Hover over it for details, or over the tab for the address, authentication method and ProxyJump route.
 
 | Split tab, light | Split tab, dark |
 |:---:|:---:|
