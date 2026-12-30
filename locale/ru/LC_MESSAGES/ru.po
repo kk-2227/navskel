@@ -523,12 +523,6 @@ msgstr "Добавлено в избранное"
 msgid "Removed from favorites"
 msgstr "Удалено из избранного"
 
-msgid "%(count)s server found"
-msgid_plural "%(count)s servers found"
-msgstr[0] "Найден %(count)s сервер"
-msgstr[1] "Найдено %(count)s сервера"
-msgstr[2] "Найдено %(count)s серверов"
-
 msgid "Terminal"
 msgstr "Терминал"
 
@@ -2248,3 +2242,18 @@ msgstr "Не удалось войти. Повторите попытку."
 
 msgid "Connection cancelled"
 msgstr "Подключение отменено"
+
+msgid "Server list"
+msgstr "Список серверов"
+
+msgid "Show or hide the server list (Ctrl+Shift+B)"
+msgstr "Показать или скрыть список серверов (Ctrl+Shift+B)"
+
+msgid "Full screen"
+msgstr "Полный экран"
+
+msgid "Full screen (F11)"
+msgstr "Полный экран (F11)"
+
+msgid "Hide message"
+msgstr "Скрыть сообщение"

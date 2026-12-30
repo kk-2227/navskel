@@ -13,16 +13,16 @@ Navskel — менеджер SSH-подключений для Linux. В одн�
 
 Нажмите на снимок, чтобы увеличить его. Серверы, вывод терминала и файлы вымышлены.
 
-## Установка 0.2.2
+## Установка 0.2.3
 
 Скачайте из [раздела Releases](https://github.com/kk-2227/navskel/releases) пакет для своего дистрибутива и файл `SHA256SUMS`. Пакеты не подписаны. В каталоге загрузки выполните `sha256sum --ignore-missing -c SHA256SUMS` и проверьте, что напротив вашего файла стоит **OK**.
 
 | Система | Установка |
 |---|---|
-| Debian 13 | `sudo apt install ./navskel_0.2.2-1_all.deb` |
-| Fedora 45 | `sudo dnf install ./navskel-0.2.2-1.fc45.noarch.rpm` |
-| ALT Linux Regular | Откройте RPM для ALT в «Приложениях» GNOME и нажмите **Установить** или **Обновить**. Либо выполните `sudo apt-get update && sudo apt-get install ./navskel-0.2.2-alt1.noarch.rpm` |
-| Другие дистрибутивы (x86_64) | `flatpak install --user ./navskel-0.2.2-x86_64.flatpak` |
+| Debian 13 | `sudo apt install ./navskel_0.2.3-1_all.deb` |
+| Fedora 45 | `sudo dnf install ./navskel-0.2.3-1.fc45.noarch.rpm` |
+| ALT Linux Regular | Откройте RPM для ALT в «Приложениях» GNOME и нажмите **Установить** или **Обновить**. Либо выполните `sudo apt-get update && sudo apt-get install ./navskel-0.2.3-alt1.noarch.rpm` |
+| Другие дистрибутивы (x86_64) | `flatpak install --user ./navskel-0.2.3-x86_64.flatpak` |
 
 <details>
 <summary>Flatpak · данные, папки и обновления</summary>
@@ -70,8 +70,10 @@ Navskel — менеджер SSH-подключений для Linux. В одн�
 | Закрыть панель | Ctrl+Shift+W |
 | Следующая / предыдущая вкладка | Ctrl+Tab / Ctrl+Shift+Tab или Ctrl+PageDown / Ctrl+PageUp |
 | Вкладка по номеру | Alt+1…9 |
+| Показать или скрыть список серверов | Ctrl+Shift+B |
+| Полный экран | F11 |
 
-Пока открыто несколько вкладок, клавиши переключения не доходят до программ на сервере.
+Пока открыто несколько вкладок, клавиши переключения не доходят до программ на сервере. F11 и Ctrl+Shift+B не доходят никогда. Для обоих действий есть кнопки в строке вкладок.
 
 ### Промежуточные серверы (ProxyJump)
 

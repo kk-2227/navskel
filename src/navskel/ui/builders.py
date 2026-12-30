@@ -83,6 +83,9 @@ def _gtk():
     return Gtk
 
 
+STATUS_SUCCESS_MS = 6000
+
+
 class MainLayout:
     def __init__(self, policy: LayoutPolicy, ui_settings=None) -> None:
         self.policy: LayoutPolicy = policy
@@ -95,6 +98,11 @@ class MainLayout:
         self.notebook: object | None = None
         self.sessions_stack: object | None = None
         self.status_label: object | None = None
+        self.status_row: object | None = None
+        self._status_expiry = None
+        self.catalog_panel: object | None = None
+        self.sidebar_toggle: object | None = None
+        self.fullscreen_toggle: object | None = None
         self.tree_list: object | None = None
         self.tree_root: object | None = None
         self.tree_model: object | None = None
@@ -316,12 +324,42 @@ class MainLayout:
         if callable(setter):
             setter(child)
 
-    def set_catalog_counts(self, total_servers: int) -> None:
+    def update_status_row(self, *_args) -> None:
+        from gi.repository import GLib
+
+        from navskel.ui import STATUS_READY
+
+        if self._status_expiry is not None:
+            GLib.source_remove(self._status_expiry)
+            self._status_expiry = None
+        message = self.status_label.get_text() not in ("", STATUS_READY)
+        self.status_row.get_last_child().set_visible(message)
+        self.status_label.set_visible(message)
+        self.status_row.set_visible(
+            message or self.transfer_indicator.get_visible())
+
+    def clear_status(self) -> None:
+        self.status_label.set_text("")
+
+    def expire_status(self) -> None:
+        """Hide the current success message after a few seconds."""
+        from gi.repository import GLib
+
+        def expire():
+            self._status_expiry = None
+            self.clear_status()
+            return GLib.SOURCE_REMOVE
+
+        self.update_status_row()
+        self._status_expiry = GLib.timeout_add(STATUS_SUCCESS_MS, expire)
+
+    def set_catalog_counts(self, total_servers: int, found=None) -> None:
         label = self.catalog_total
         if label is None:
             return
         try:
-            label.set_text(str(int(total_servers)))
+            total = str(int(total_servers))
+            label.set_text(total if found is None else f"{int(found)} / {total}")
         except Exception:
             from navskel.ui import log_failure
 
@@ -744,6 +782,9 @@ class MainLayout:
         if self._hidden_transfer_notice is not None:
             GLib.source_remove(self._hidden_transfer_notice)
             self._hidden_transfer_notice = None
+        if self._status_expiry is not None:
+            GLib.source_remove(self._status_expiry)
+            self._status_expiry = None
         self.window.get_child().set_sensitive(False)
         if self.status_label is not None:
             self.status_label.set_text(_("Finishing background work…"))
@@ -907,12 +948,32 @@ def _build_sessions_area(layout: MainLayout):
     stack.add_named(notebook, "tabs")
 
     def _sync_pages(*_args):
-        stack.set_visible_child_name(
-            "tabs" if notebook.get_n_pages() > 0 else "empty")
+        has_tabs = notebook.get_n_pages() > 0
+        stack.set_visible_child_name("tabs" if has_tabs else "empty")
+        if not has_tabs and layout.sidebar_toggle is not None:
+            layout.sidebar_toggle.set_active(True)
 
     notebook.connect("page-added", _sync_pages)
     notebook.connect("page-removed", _sync_pages)
     _sync_pages()
+
+    def icon_toggle(icon: str, name: str, label: str, tooltip: str) -> object:
+        btn = Gtk.ToggleButton(icon_name=icon, tooltip_text=tooltip)
+        btn.set_name(name)
+        btn.add_css_class("flat")
+        btn.set_focus_on_click(False)
+        btn.update_property([Gtk.AccessibleProperty.LABEL], [label])
+        return btn
+
+    layout.sidebar_toggle = icon_toggle(
+        "sidebar-show-symbolic", "sidebar-toggle", _("Server list"),
+        _("Show or hide the server list (Ctrl+Shift+B)"))
+    layout.sidebar_toggle.set_active(True)
+    layout.fullscreen_toggle = icon_toggle(
+        "view-fullscreen-symbolic", "fullscreen-toggle", _("Full screen"),
+        _("Full screen (F11)"))
+    notebook.set_action_widget(layout.sidebar_toggle, Gtk.PackType.START)
+    notebook.set_action_widget(layout.fullscreen_toggle, Gtk.PackType.END)
 
     layout.sessions_stack = stack
     layout.notebook = notebook
@@ -1314,7 +1375,8 @@ def build_main_window(app, policy: LayoutPolicy = DEFAULT_POLICY,
     body = Gtk.Paned(orientation=Gtk.Orientation.HORIZONTAL)
     body.set_name("app-hpane")
     body.set_wide_handle(True)
-    body.set_start_child(_build_catalog_panel(layout))
+    layout.catalog_panel = _build_catalog_panel(layout)
+    body.set_start_child(layout.catalog_panel)
     body.set_position(policy.clamp_tree_width(
         layout.effective_tree_width(ui_settings.hpane_position)))
     body.set_shrink_start_child(False)
@@ -1377,6 +1439,17 @@ def build_main_window(app, policy: LayoutPolicy = DEFAULT_POLICY,
     status_row.append(status)
     layout.status_label = status
     layout.transfer_indicator = indicator
+    dismiss = Gtk.Button(icon_name="window-close-symbolic",
+                         tooltip_text=_("Hide message"))
+    dismiss.set_name("app-statusbar-dismiss")
+    dismiss.add_css_class("flat")
+    dismiss.set_focus_on_click(False)
+    dismiss.connect("clicked", lambda _button: layout.clear_status())
+    status_row.append(dismiss)
+    layout.status_row = status_row
+    status.connect("notify::label", layout.update_status_row)
+    indicator.connect("notify::visible", layout.update_status_row)
+    layout.update_status_row()
     root.append(status_row)
 
     window.set_child(root)

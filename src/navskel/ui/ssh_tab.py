@@ -49,6 +49,8 @@ STATUS_CLOSING = _("Stopping SSH…")
 STATUS_SFTP_CLOSING = _("Closing SFTP…")
 STATUS_SFTP_CLOSE_TIMEOUT = _("SFTP did not stop within 5 seconds")
 STATUS_EXITED = _("SSH process exited")
+ROUTINE_STATUSES = frozenset((
+    STATUS_STARTING, STATUS_RUNNING, STATUS_CLOSING, STATUS_SFTP_CLOSING))
 STATUS_SPAWN_FAILED = _("Could not start SSH")
 STATUS_OPEN_FAILED = _("Could not open server")
 STATUS_CONNECT_CANCELLED = _("Connection cancelled")
@@ -1821,12 +1823,23 @@ def _create_ssh_tab(app, layout, generation, snapshot, error,
         registry = {}
         app._ssh_tabs = registry
 
+    shown = None
+
     def on_status(text):
+        nonlocal shown
+        # Routine progress is visible in the pane; the bottom row is for problems.
+        if text in ROUTINE_STATUSES or getattr(tab, "_tab_stopping", False) \
+                and text == STATUS_EXITED:
+            text = ""
+        shown = text
         if layout.status_label is not None:
             layout.status_label.set_text(text)
 
     def on_closed(tab):
         registry.pop(tab.session_id, None)
+        if shown and layout.status_label is not None \
+                and layout.status_label.get_text() == shown:
+            layout.status_label.set_text("")
 
     def split(source, vertical):
         _create_ssh_tab(app, layout, getattr(app, "_ssh_generation", 0),

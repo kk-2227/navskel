@@ -13,16 +13,16 @@ Navskel is a desktop SSH connection manager for Linux. Keep a server list, open 
 
 Click to enlarge. Hosts, terminal output and files are examples.
 
-## Install 0.2.2
+## Install 0.2.3
 
 Download the package for your distribution and `SHA256SUMS` from [Releases](https://github.com/kk-2227/navskel/releases). The packages are unsigned. From the download directory, run `sha256sum --ignore-missing -c SHA256SUMS` and check for **OK** next to your file.
 
 | System | Installation |
 |---|---|
-| Debian 13 | `sudo apt install ./navskel_0.2.2-1_all.deb` |
-| Fedora 45 | `sudo dnf install ./navskel-0.2.2-1.fc45.noarch.rpm` |
-| ALT Linux Regular | Open the ALT RPM in GNOME Software and click **Install** or **Update**, or run `sudo apt-get update && sudo apt-get install ./navskel-0.2.2-alt1.noarch.rpm` |
-| Other distributions (x86_64) | `flatpak install --user ./navskel-0.2.2-x86_64.flatpak` |
+| Debian 13 | `sudo apt install ./navskel_0.2.3-1_all.deb` |
+| Fedora 45 | `sudo dnf install ./navskel-0.2.3-1.fc45.noarch.rpm` |
+| ALT Linux Regular | Open the ALT RPM in GNOME Software and click **Install** or **Update**, or run `sudo apt-get update && sudo apt-get install ./navskel-0.2.3-alt1.noarch.rpm` |
+| Other distributions (x86_64) | `flatpak install --user ./navskel-0.2.3-x86_64.flatpak` |
 
 <details>
 <summary>Flatpak · data, folders and updates</summary>
@@ -70,8 +70,10 @@ Press **Ctrl+Shift+F** or choose **Find…** from the right-click menu to search
 | Close a pane | Ctrl+Shift+W |
 | Next / previous tab | Ctrl+Tab / Ctrl+Shift+Tab, or Ctrl+PageDown / Ctrl+PageUp |
 | Go to a tab by number | Alt+1…9 |
+| Show or hide the server list | Ctrl+Shift+B |
+| Full screen | F11 |
 
-With several tabs open, the tab keys no longer reach programs running on the server.
+With several tabs open, the tab keys no longer reach programs running on the server. F11 and Ctrl+Shift+B never do. Both also have buttons in the tab bar.
 
 ### Jump hosts
 

@@ -86,6 +86,75 @@ def tab_target(keyval, control, shift, alt, current, count):
     return None
 
 
+def focus_current_terminal(notebook, sessions) -> None:
+    page = notebook.get_nth_page(notebook.get_current_page())
+    for session in sessions:
+        if page is not None and session.page is page:
+            session.group.active.terminal.grab_focus()
+            break
+
+
+def install_window_view(layout, sessions):
+    """Connect the server list and full screen toggles to their shortcuts."""
+    from gi.repository import Gdk, Gtk
+
+    from navskel.ui.ssh_tab import _latin_letter_keycodes
+
+    window = layout.window
+    sidebar, fullscreen = layout.sidebar_toggle, layout.fullscreen_toggle
+    symbols = (Gdk.KEY_b, Gdk.KEY_B)
+    keycodes = None
+
+    def sidebar_toggled(button):
+        panel = layout.catalog_panel
+        focus = window.get_focus()
+        inside = focus is not None and focus.is_ancestor(panel)
+        panel.set_visible(button.get_active())
+        if inside and not button.get_active():
+            focus_current_terminal(layout.notebook, sessions())
+
+    def fullscreen_toggled(button):
+        if button.get_active() != window.is_fullscreen():
+            window.fullscreen() if button.get_active() else window.unfullscreen()
+
+    def fullscreen_changed(_window, _pspec):
+        active = window.is_fullscreen()
+        fullscreen.set_active(active)
+        fullscreen.set_icon_name(
+            "view-restore-symbolic" if active else "view-fullscreen-symbolic")
+
+    def key_pressed(_controller, keyval, keycode, state):
+        nonlocal keycodes
+        modifiers = state & (
+            Gdk.ModifierType.SHIFT_MASK | Gdk.ModifierType.CONTROL_MASK
+            | Gdk.ModifierType.ALT_MASK | Gdk.ModifierType.SUPER_MASK
+            | Gdk.ModifierType.HYPER_MASK | Gdk.ModifierType.META_MASK)
+        if keyval == Gdk.KEY_F11 and not modifiers:
+            fullscreen.set_active(not fullscreen.get_active())
+            return True
+        if modifiers != (Gdk.ModifierType.CONTROL_MASK
+                         | Gdk.ModifierType.SHIFT_MASK):
+            return False
+        if keycodes is None:
+            keycodes = _latin_letter_keycodes(window.get_display(), symbols)
+        if keycode in keycodes or (not keycodes and keyval in symbols):
+            # Without tabs the button that brings the list back is not shown.
+            sidebar.set_active(not sidebar.get_active()
+                               or layout.notebook.get_n_pages() == 0)
+            return True
+        return False
+
+    sidebar.connect("toggled", sidebar_toggled)
+    fullscreen.connect("toggled", fullscreen_toggled)
+    window.connect("notify::fullscreened", fullscreen_changed)
+    controller = Gtk.EventControllerKey()
+    controller.set_name("view-shortcuts")
+    controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+    controller.connect("key-pressed", key_pressed)
+    window.add_controller(controller)
+    return controller
+
+
 def install_tab_shortcuts(window, notebook, sessions):
     from gi.repository import Gdk, Gtk
 
@@ -101,11 +170,7 @@ def install_tab_shortcuts(window, notebook, sessions):
         if target is None:
             return False
         notebook.set_current_page(target)
-        page = notebook.get_nth_page(target)
-        for session in sessions():
-            if session.page is page:
-                session.group.active.terminal.grab_focus()
-                break
+        focus_current_terminal(notebook, sessions())
         return True
 
     controller = Gtk.EventControllerKey()

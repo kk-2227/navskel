@@ -1,5 +1,5 @@
 Name:           navskel
-Version:        0.2.2
+Version:        0.2.3
 Release:        1%{?dist}
 Summary:        SSH server catalog and SFTP manager for GTK4
 License:        MIT
@@ -69,6 +69,11 @@ msgfmt --check --check-format --output-file=/dev/null locale/ru/LC_MESSAGES/ru.p
 %lang(ru) %{_datadir}/locale/ru/LC_MESSAGES/navskel.mo
 
 %changelog
+* Wed Dec 30 2026 Alexander Stadnikov - 0.2.3-1.fc45
+- Show the bottom row only for messages.
+- Hide or show the server list with Ctrl+Shift+B.
+- Add full screen mode on F11.
+
 * Wed Dec 30 2026 Alexander Stadnikov - 0.2.2-1.fc45
 - Show the pane state as a coloured dot with details in its tooltip.
 - Outline the active pane.

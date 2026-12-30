@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from importlib import metadata
 from pathlib import Path
 
-from navskel.i18n import _, apply_native_message_locale, ngettext
+from navskel.i18n import _, apply_native_message_locale
 from navskel.identity import APP_NAME, APPLICATION_ID
 from navskel.logging_setup import timed_lock
 from navskel.ui import log_failure
@@ -122,13 +122,11 @@ def _render_catalog(app, layout, entries, extra_expand=()) -> None:
         app._restore_expanded_folders = None
         extra_expand = tuple(pending) + tuple(extra_expand)
     query = _search_query(layout)
+    count = None
     if query:
         visible, count = search_catalog(entries, query)
         state = None
         expand_all = True
-        layout.status_label.set_text(ngettext(
-            "%(count)s server found", "%(count)s servers found", count
-        ) % {"count": count})
     else:
         visible = with_favorites(entries, _("Favorites")) \
             if not entries or isinstance(entries[0], CatalogEntry) else entries
@@ -149,7 +147,7 @@ def _render_catalog(app, layout, entries, extra_expand=()) -> None:
         _loaded_catalog_page(layout, n_roots))
     setter = getattr(layout, "set_catalog_counts", None)
     if callable(setter):
-        setter(count_servers(entries))
+        setter(count_servers(entries), count)
     search = getattr(layout, "search_entry", None)
     if search is not None:
         search.set_sensitive(True)
@@ -550,6 +548,9 @@ def _apply_reload(app, layout, data, status: str, select_id=None,
             select_node_by_id(layout.tree_model, layout.tree_selection,
                               select_id)
         layout.status_label.set_text(status)
+        expire = getattr(layout, "expire_status", None)
+        if callable(expire):
+            expire()
     except Exception:
         log_failure("обновление каталога после операции")
         if layout.catalog_stack is not None:
@@ -602,8 +603,6 @@ def _on_search_changed(app, layout) -> None:
                 layout.tree_model, layout.tree_selection)
         app._catalog_query = query
         _render_catalog(app, layout, getattr(app, "_catalog_entries", ()))
-        if not query:
-            layout.status_label.set_text(_("Ready"))
     except Exception:
         log_failure("фильтрация каталога")
         _show_catalog_error(layout)
@@ -1772,10 +1771,11 @@ def main(argv=None, ui_settings=None) -> int:
                 lambda name, work, done: _run_catalog_task(app, layout, name, work, done))
             from navskel.ui.ssh_tab import install_catalog_activation
             install_catalog_activation(app, layout)
-            from navskel.ui.terminal_panes import install_tab_shortcuts
-            install_tab_shortcuts(
-                layout.window, layout.notebook,
-                lambda: getattr(app, "_ssh_tabs", {}).values())
+            from navskel.ui.terminal_panes import (
+                install_tab_shortcuts, install_window_view)
+            sessions = lambda: getattr(app, "_ssh_tabs", {}).values()
+            install_tab_shortcuts(layout.window, layout.notebook, sessions)
+            install_window_view(layout, sessions)
             layout.window.connect(
                 "close-request",
                 lambda _w: _on_main_window_close(app, layout))

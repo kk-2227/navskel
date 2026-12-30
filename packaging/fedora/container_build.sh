@@ -7,7 +7,7 @@ export LC_ALL=C.UTF-8 LANG=C.UTF-8 TZ=UTC
 export XDG_CONFIG_HOME="$HOME/.config" XDG_CACHE_HOME="$HOME/.cache"
 
 mkdir -p "$HOME" /tmp/work/SOURCES /output/build-repo-files
-cp -a /input/navskel-0.2.2.tar.gz /input/navskel.1 /tmp/work/SOURCES/
+cp -a /input/navskel-0.2.3.tar.gz /input/navskel.1 /tmp/work/SOURCES/
 cp /input/navskel.spec /tmp/work/navskel.spec
 cd /tmp/work
 
