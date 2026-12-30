@@ -38,7 +38,7 @@ FORBIDDEN_CODE_BYTES = (
     b"dev_desktop.py", b"test-alt-rpm.sh",
 )
 PARAMIKO_MIN_LINE = "python3-module-paramiko >= 4.0.0"
-LICENSE_DOC = "/usr/share/doc/navskel-0.2.0/LICENSE"
+LICENSE_DOC = "/usr/share/doc/navskel-0.2.1/LICENSE"
 MANPAGE_PLAIN = "/usr/share/man/man1/navskel.1"
 
 
@@ -137,7 +137,7 @@ def inspect_package(rpm_path: Path, srpm_path: Path, out_logs: Path) -> dict:
     required_paths = [
         "/usr/bin/navskel", "/usr/share/applications/io.github.kk_2227.Navskel.desktop",
         "/usr/share/locale/ru/LC_MESSAGES/navskel.mo", MANPAGE_PLAIN, LICENSE_DOC,
-        "/usr/share/doc/navskel-0.2.0/README.md",
+        "/usr/share/doc/navskel-0.2.1/README.md",
     ]
     missing = [p for p in required_paths if p not in payload_files]
     if missing:
@@ -317,7 +317,7 @@ def check_sisyphus(rpm_path: Path, srpm_path: Path, out_logs: Path) -> dict:
     expected_lines = []
     for path in (rpm_path, srpm_path):
         expected_lines.extend([
-            f"{path}: wrong packager in CHANGELOGNAME: Alexander Stadnikov <59662457+kk-2227@users.noreply.github.com> 0.2.0-alt1",
+            f"{path}: wrong packager in CHANGELOGNAME: Alexander Stadnikov <59662457+kk-2227@users.noreply.github.com> 0.2.1-alt1",
             "sisyphus_check: check-changelog ERROR: changelog format violation",
             f"{path}: wrong PACKAGER: Alexander Stadnikov",
             "sisyphus_check: check-packager ERROR: packager name violation",
@@ -351,7 +351,7 @@ def build_test_fixtures(tmp_root: Path, work_root: Path) -> tuple[Path, Path]:
         old_root.mkdir()
         snap_dir = old_root / "snapshot"
         in_dir = old_root / "input"
-        b.create_snapshot(snap_dir, in_dir, epoch, "navskel", "0.2.0")
+        b.create_snapshot(snap_dir, in_dir, epoch, "navskel", "0.2.1")
         old_spec_text = b.spec_text().replace("Release:        alt1", "Release:        alt0.test1", 1)
         if "Release:        alt0.test1" not in old_spec_text:
             raise RuntimeError("Spec Release line anchor not found for test-only old fixture")
@@ -368,12 +368,12 @@ def build_test_fixtures(tmp_root: Path, work_root: Path) -> tuple[Path, Path]:
         old_out = old_root / "hsh-out"
         wd = old_root / "hsh-work"
         try:
-            b.run_hasher_build(staged_srpm, wd, old_out, "navskel", "0.2.0-alt0.test1")
+            b.run_hasher_build(staged_srpm, wd, old_out, "navskel", "0.2.1-alt0.test1")
         finally:
             if wd.exists():
                 b.cleanup_workdir(wd)
 
-        built_old = old_out / "navskel-0.2.0-alt0.test1.noarch.rpm"
+        built_old = old_out / "navskel-0.2.1-alt0.test1.noarch.rpm"
         if not built_old.is_file():
             raise RuntimeError(f"Expected built old fixture RPM missing: {built_old}")
 
@@ -455,7 +455,7 @@ class SudoSession:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate Navskel ALT RPM via inspection and clean hasher-chroot apt-rpm installation.")
-    parser.add_argument("--rpm", type=Path, default=None, help="Binary RPM path (default dist/alt/navskel-0.2.0-alt1.noarch.rpm).")
+    parser.add_argument("--rpm", type=Path, default=None, help="Binary RPM path (default dist/alt/navskel-0.2.1-alt1.noarch.rpm).")
     parser.add_argument("--output-dir", type=Path, default=None, help="Report output directory (default: directory containing RPM).")
     parser.add_argument("--work-root", type=Path, default=Path.home() / "hasher",
                         help="Parent dir on ext4/non-tmpfs for fresh hasher test workdirs (default ~/hasher).")

@@ -13,16 +13,16 @@ Navskel is a desktop SSH connection manager for Linux. Keep a server list, open 
 
 Click to enlarge. Hosts, terminal output and files are examples.
 
-## Install 0.2.0
+## Install 0.2.1
 
 Download the package for your distribution and `SHA256SUMS` from [Releases](https://github.com/kk-2227/navskel/releases). The packages are unsigned. From the download directory, run `sha256sum --ignore-missing -c SHA256SUMS` and check for **OK** next to your file.
 
 | System | Installation |
 |---|---|
-| Debian 13 | `sudo apt install ./navskel_0.2.0-1_all.deb` |
-| Fedora 45 | `sudo dnf install ./navskel-0.2.0-1.fc45.noarch.rpm` |
-| ALT Linux Regular | Open the ALT RPM in GNOME Software and click **Install** or **Update**, or run `sudo apt-get update && sudo apt-get install ./navskel-0.2.0-alt1.noarch.rpm` |
-| Other distributions (x86_64) | `flatpak install --user ./navskel-0.2.0-x86_64.flatpak` |
+| Debian 13 | `sudo apt install ./navskel_0.2.1-1_all.deb` |
+| Fedora 45 | `sudo dnf install ./navskel-0.2.1-1.fc45.noarch.rpm` |
+| ALT Linux Regular | Open the ALT RPM in GNOME Software and click **Install** or **Update**, or run `sudo apt-get update && sudo apt-get install ./navskel-0.2.1-alt1.noarch.rpm` |
+| Other distributions (x86_64) | `flatpak install --user ./navskel-0.2.1-x86_64.flatpak` |
 
 <details>
 <summary>Flatpak · data, folders and updates</summary>
@@ -43,6 +43,8 @@ Launch **Navskel** from the applications menu or run `navskel` (Flatpak: `flatpa
 1. Choose **+ New connection**. Enter a name, host, port (usually 22) and username.
 2. Select password, key file or SSH agent. For a key file, choose the private key on your computer. For the agent, load the key into your agent first.
 3. Save and double-click the entry to open a terminal. On first connection, compare the host key fingerprint with a trusted source. If it changes unexpectedly, stop and verify the change.
+
+Navskel asks for a password or key passphrase once per tab. Split panes, SFTP and reconnecting reuse it. It is kept only in memory and removed when you close the tab. Connections through jump hosts ask for each session.
 
 Use **Quick connect** for a one-off session. Group saved hosts in folders, mark favorites and search by name, address or username. A color or environment label helps distinguish production from staging.
 
@@ -86,7 +88,7 @@ Remote forwarding listens on the SSH server side. Dynamic forwarding provides a 
 
 ### Transfer files with SFTP
 
-Open the server tab and select **SFTP**. Click **Connect** if prompted. SFTP uses a separate connection and may ask for authentication again. Navigate the remote directory in the panel. Changing directories in the shell does not change the panel path.
+Open the server tab and select **SFTP**. Click **Connect** if prompted. SFTP uses a separate connection. A direct connection reuses the password entered in the tab, while a route through jump hosts asks again. Navigate the remote directory in the panel. Changing directories in the shell does not change the panel path.
 
 - **Upload** sends a local file to the current remote directory. For a directory, choose **Upload folder** from the context menu.
 - **Download** saves the selected remote item to a local destination.

@@ -11,13 +11,17 @@ from uuid import uuid4
 from navskel.i18n import _, restore_startup_locale
 from navskel.models import AuthMethod, ConnectionPlan
 from navskel.sftp import (
+    SftpAuthAction,
     SftpAuthDecision,
+    SftpAuthRequest,
+    SftpErrorCode,
     SftpHostKeyDecision,
     SftpState,
     TransferKind,
     TransferState,
 )
 from navskel.sftp_service import SftpService
+from navskel.ssh_askpass import AskpassBroker
 from navskel.ssh_argv import build_ssh_argv
 from navskel.ssh_route import (
     ManagedRouteConfig,
@@ -46,12 +50,14 @@ STATUS_SFTP_CLOSE_TIMEOUT = _("SFTP did not stop within 5 seconds")
 STATUS_EXITED = _("SSH process exited")
 STATUS_SPAWN_FAILED = _("Could not start SSH")
 STATUS_OPEN_FAILED = _("Could not open server")
+STATUS_CONNECT_CANCELLED = _("Connection cancelled")
 STATUS_ROUTE_CANCELLED = _("Route connection cancelled")
 STATUS_ROUTE_INVALID = _(
     "Route configuration is invalid; direct connection was not started")
 RECONNECT_SEPARATOR = _("\r\n—— New SSH attempt ——\r\n")
 
 KILL_GRACE_MS = 300
+AUTH_REJECT_WINDOW_S = 10.0
 TERMINAL_SCROLLBACK_LINES = 10_000
 SFTP_WINDOW_CLOSE_TIMEOUT_MS = 5000
 
@@ -375,6 +381,12 @@ class SshTab:
         self.sftp_result = None
         self._host_key_dialog = None
         self._auth_dialog = None
+        self._sftp_tried = {}
+        self._askpass = None
+        self._askpass_waiter = None
+        self._askpass_request = None
+        self._askpass_tried = {}
+        self._askpass_answered = None
         parameters = inspect.signature(sftp_factory).parameters.values()
         accepts_listing = any(
             parameter.name == "on_listing_result"
@@ -461,9 +473,10 @@ class SshTab:
                 or request.session_id != self.sftp.session_id \
                 or request.generation_id != self.sftp.generation_id:
             return False
-        from navskel.ui.sftp_auth_dialog import show_sftp_auth_dialog
-
         self._dismiss_auth_dialog()
+        shared = self.route_plan.is_direct and self.group is not None
+        if not request.retry:
+            self._sftp_tried.clear()
 
         def decided(action, secret) -> None:
             _LOG.info("SFTP auth UI decision: action=%s", action.value)
@@ -483,12 +496,108 @@ class SshTab:
             finally:
                 decision = None
 
+        if shared:
+            def answered(secret) -> None:
+                self._sftp_tried[request.kind] = secret
+                decided(SftpAuthAction.CANCEL if secret is None
+                        else SftpAuthAction.SUBMIT, secret)
+
+            self._auth_dialog = self.group.secrets.request(
+                request, self._sftp_tried.get(request.kind), answered)
+            return False
+        from navskel.ui.sftp_auth_dialog import show_sftp_auth_dialog
+
         self._auth_dialog = show_sftp_auth_dialog(
             self.notebook.get_root(), request, decided)
         return False
 
+    def _on_askpass_request(self, broker, request) -> None:
+        if broker is not self._askpass or self._page_removed or self._window_closing \
+                or self.state not in (STATE_STARTING, STATE_RUNNING):
+            request.respond(None)
+            return
+        kind = request.kind
+        rejected = self._askpass_tried.get(kind)
+
+        def answered(secret) -> None:
+            if self._askpass_request is not request:
+                return
+            self._askpass_waiter = self._askpass_request = None
+            if secret is not None:
+                self._askpass_tried[kind] = secret
+                self._askpass_answered = time.monotonic()
+            request.respond(secret)
+            if secret is None:
+                self._cancel_authentication()
+
+        self._askpass_request = request
+        try:
+            self._askpass_waiter = self.group.secrets.request(
+                SftpAuthRequest(
+                    session_id=self.session_id, generation_id=self._attempt_id,
+                    request_id=uuid4().hex, kind=kind, host=self.snapshot.host,
+                    port=self.snapshot.port, username=self.snapshot.username,
+                    attempt=1 if rejected is None else 2, max_attempts=3,
+                    retry=rejected is not None),
+                rejected, answered)
+        except Exception as exc:
+            log_failure("запрос пароля SSH", exc)
+            self._drop_askpass_request()
+            self._cancel_authentication()
+
+    def _cancel_authentication(self) -> None:
+        if self.state not in (STATE_STARTING, STATE_RUNNING):
+            return
+        self._route_stop_status = STATUS_CONNECT_CANCELLED
+        self._route_cancel_only = True
+        self.state = STATE_CLOSING
+        self._update_reconnect_button()
+        if self.pid is not None:
+            self._terminate_child(self.pid, self._attempt_id)
+
+    def _open_askpass(self, managed, envv) -> list[str]:
+        tab_ref = weakref.ref(self)
+
+        def on_request(request) -> None:
+            from gi.repository import GLib
+
+            GLib.idle_add(_dispatch_askpass, tab_ref, broker, request)
+
+        try:
+            broker = AskpassBroker(managed.work_dir, on_request)
+        except Exception as exc:
+            # OpenSSH still asks in the terminal without the helper.
+            log_failure("подготовка запроса пароля SSH", exc)
+            return envv
+        self._askpass = broker
+        self._askpass_tried.clear()
+        self._askpass_answered = None
+        return broker.environment(envv)
+
+    def _drop_askpass_request(self) -> None:
+        waiter, self._askpass_waiter = self._askpass_waiter, None
+        request, self._askpass_request = self._askpass_request, None
+        if waiter is not None:
+            waiter.cancel()
+        if request is not None:
+            request.respond(None)
+
+    def _close_askpass(self) -> None:
+        self._drop_askpass_request()
+        broker, self._askpass = self._askpass, None
+        if broker is not None:
+            broker.close()
+        self._askpass_tried.clear()
+
+    def _forget_rejected_secrets(self, code) -> None:
+        # OpenSSH reports rejection and connection loss alike, so only an early exit counts.
+        if code == 255 and self._askpass_answered is not None \
+                and time.monotonic() - self._askpass_answered < AUTH_REJECT_WINDOW_S:
+            for kind, secret in self._askpass_tried.items():
+                self.group.secrets.forget(kind, secret)
+
     def _dismiss_auth_dialog(self) -> None:
-        dialog = self._auth_dialog
+        dialog, self._auth_dialog = self._auth_dialog, None
         if dialog is not None:
             dialog.cancel()
 
@@ -499,6 +608,10 @@ class SshTab:
             return False
         self._dismiss_host_key_dialog()
         self._dismiss_auth_dialog()
+        if result.error is not None and result.error.code is SftpErrorCode.AUTH_FAILED:
+            for kind, secret in self._sftp_tried.items():
+                self.group.secrets.forget(kind, secret)
+        self._sftp_tried.clear()
         self.sftp_result = result
         panel = self._sftp_panel()
         if panel is not None:
@@ -1013,6 +1126,8 @@ class SshTab:
                 argv = managed.argv
                 envv = self._env_factory(self.snapshot) if self.route_plan.is_direct \
                     else build_route_environment(self.route_plan)
+                if self.route_plan.is_direct:
+                    envv = self._open_askpass(managed, envv)
             else:
                 argv = self._argv_factory(self.snapshot)
                 envv = self._env_factory(self.snapshot)
@@ -1154,6 +1269,8 @@ class SshTab:
         return watchdog
 
     def _cleanup_route_files(self, attempt_id) -> None:
+        if attempt_id == self._attempt_id:
+            self._close_askpass()
         managed = self._route_files.pop(attempt_id, None)
         if managed is not None:
             managed.cleanup()
@@ -1238,6 +1355,7 @@ class SshTab:
         if self.state == STATE_EXITED and self.has_active_sftp():
             self._publish_status(STATUS_SFTP_CLOSING)
         self._close_sftp()
+        self._drop_askpass_request()
         if self.state != STATE_EXITED:
             self.state = STATE_CLOSING
             self._publish_status(STATUS_CLOSING)
@@ -1384,6 +1502,8 @@ class SshTab:
             and (attempt_id in self._route_files or wd is not None)
         established = bool(wd is not None and wd.established)
         self._stop_route_watchdog(attempt_id)
+        if not closing:
+            self._forget_rejected_secrets(code)
         self._cleanup_route_files(attempt_id)
         self.state = STATE_EXITED
         if self.terminal_usability is not None:
@@ -1577,6 +1697,15 @@ def _deliver_route_established(self_ref, attempt_id) -> bool:
     tab = self_ref()
     if tab is not None:
         tab._on_route_established(attempt_id)
+    return False
+
+
+def _dispatch_askpass(tab_ref, broker, request) -> bool:
+    tab = tab_ref()
+    if tab is None:
+        request.respond(None)
+    else:
+        tab._on_askpass_request(broker, request)
     return False
 
 

@@ -4,7 +4,8 @@ from navskel.ui import log_failure
 
 
 class SftpAuthDialog:
-    def __init__(self, parent, request: SftpAuthRequest, on_action):
+    def __init__(self, parent, request: SftpAuthRequest, on_action,
+                 *, shared=False):
         import gi
 
         gi.require_version("Gdk", "4.0")
@@ -15,9 +16,12 @@ class SftpAuthDialog:
         self._on_action = on_action
         self._completed = False
         passphrase = request.kind is SftpAuthKind.PASSPHRASE
+        if shared:
+            title = _("Key passphrase") if passphrase else _("Server password")
+        else:
+            title = _("SFTP key passphrase") if passphrase else _("SFTP password")
         self.window = Gtk.Window(
-            title=_("SFTP key passphrase") if passphrase
-            else _("SFTP password"),
+            title=title,
             modal=True,
             transient_for=parent,
             default_width=480,
@@ -33,11 +37,20 @@ class SftpAuthDialog:
         )
         explanation = _(
             "Enter the passphrase for the selected private key."
-        ) if passphrase else _("Enter the SFTP password.")
+        ) if passphrase else (
+            _("Enter the server password.") if shared
+            else _("Enter the SFTP password."))
         content.append(Gtk.Label(label=explanation, xalign=0, wrap=True))
+        if shared:
+            content.append(Gtk.Label(
+                label=_("Kept in memory until this tab is closed; used for new "
+                        "panes, SFTP and reconnecting."),
+                xalign=0,
+                wrap=True,
+            ))
         if request.retry:
             content.append(Gtk.Label(
-                label=_(
+                label=_("Authentication failed. Try again.") if shared else _(
                     "Authentication failed. Try again "
                     "(attempt %(attempt)d of %(maximum)d).") % {
                         "attempt": request.attempt,
@@ -126,5 +139,5 @@ class SftpAuthDialog:
 
 
 def show_sftp_auth_dialog(parent, request: SftpAuthRequest,
-                          on_action) -> SftpAuthDialog:
-    return SftpAuthDialog(parent, request, on_action)
+                          on_action, *, shared=False) -> SftpAuthDialog:
+    return SftpAuthDialog(parent, request, on_action, shared=shared)

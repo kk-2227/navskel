@@ -1900,6 +1900,9 @@ class SftpService(_SftpListing, _SftpCrud, _SftpTransfers):
                 secret = None
                 authenticated = None
             self._check_auth_transport(attempt, transport=transport)
+            # Asking again is useless when the server never checked the password.
+            if isinstance(transport.get_exception(), paramiko.BadAuthenticationType):
+                raise make_sftp_error(SftpErrorCode.UNSUPPORTED_AUTH)
         raise make_sftp_error(SftpErrorCode.AUTH_FAILED)
 
     def _authenticate_key_file(self, attempt: _Attempt, *,

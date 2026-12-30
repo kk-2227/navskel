@@ -1,5 +1,5 @@
 Name:           navskel
-Version:        0.2.0
+Version:        0.2.1
 Release:        1%{?dist}
 Summary:        SSH server catalog and SFTP manager for GTK4
 License:        MIT
@@ -69,6 +69,10 @@ msgfmt --check --check-format --output-file=/dev/null locale/ru/LC_MESSAGES/ru.p
 %lang(ru) %{_datadir}/locale/ru/LC_MESSAGES/navskel.mo
 
 %changelog
+* Wed Dec 30 2026 Alexander Stadnikov - 0.2.1-1.fc45
+- Ask for the SSH password once per tab and keep it in memory only.
+- Report at once when SFTP cannot use password login.
+
 * Wed Dec 30 2026 Alexander Stadnikov - 0.2.0-1.fc45
 - Split a terminal tab into independent SSH panes.
 - Search terminal history and switch tabs with the keyboard.

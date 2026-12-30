@@ -2,6 +2,7 @@ import weakref
 
 from navskel.i18n import _
 from navskel.ui import log_failure
+from navskel.ui.tab_secrets import TabSecrets
 
 MIN_PANE_WIDTH = 200
 MIN_PANE_HEIGHT = 90
@@ -170,6 +171,7 @@ class PaneGroup:
 
     def __init__(self, notebook):
         self.notebook = notebook
+        self.secrets = TabSecrets(notebook)
         self.page = None
         self.sessions = []
         self.active = None
@@ -321,6 +323,7 @@ class PaneGroup:
             self.sessions.clear()
             self.active = None
             self.cancel_confirmation()
+            self.secrets.close()
             number = self.notebook.page_num(self.page)
             if number >= 0:
                 self.notebook.remove_page(number)

@@ -2220,3 +2220,25 @@ msgstr "Закрыть поиск"
 
 msgid "No matches"
 msgstr "Не найдено"
+
+msgid "Key passphrase"
+msgstr "Passphrase ключа"
+
+msgid "Server password"
+msgstr "Пароль сервера"
+
+msgid "Enter the server password."
+msgstr "Введите пароль сервера."
+
+msgid ""
+"Kept in memory until this tab is closed; used for new panes, SFTP and "
+"reconnecting."
+msgstr ""
+"Хранится в памяти, пока открыта эта вкладка: для новых панелей, SFTP и "
+"переподключения."
+
+msgid "Authentication failed. Try again."
+msgstr "Не удалось войти. Повторите попытку."
+
+msgid "Connection cancelled"
+msgstr "Подключение отменено"
